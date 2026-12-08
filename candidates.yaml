@@ -1,0 +1,5 @@
+# The record of launchpad docs/platform/gears.md section 2.3, in the fields of devkit's README (candidates.yaml).
+lang: go
+functions:
+  "姓名处理：按文化拆分与读音（名与姓的顺序、复合姓、父名、中文复姓与多音字姓氏、间隔号）": []
+  "企业名称解析：组织形式（Ltd、GmbH、有限公司……）、字号、行业、地区": []
