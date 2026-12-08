@@ -1,0 +1,30 @@
+# power profile: performance (was performance)
+# go version go1.27.4 linux/amd64; 12th Gen Intel(R) Core(TM) i5-12450H; 7.0.0-42-generic
+# commit fcbc202; 2026-12-08T19:43:26Z
+# parts: ; load: true; round 1 of 2
+load-all ns 2144485926 cpu 2400472000 heap_bytes 126496328
+load-all ns 2164508645 cpu 2418753000 heap_bytes 126508728
+load-all ns 2189091353 cpu 2438209000 heap_bytes 126544848
+load-all ns 2177365054 cpu 2435411000 heap_bytes 126543736
+load-all ns 2168140423 cpu 2445129000 heap_bytes 126513968
+load-unit address ns 15226478 cpu 19057000 heap_bytes 2428880
+load-unit address ns 14016396 cpu 17651000 heap_bytes 2477648
+load-unit address ns 15211941 cpu 18906000 heap_bytes 2477920
+load-unit address ns 14589282 cpu 17533000 heap_bytes 2428928
+load-unit address ns 14325612 cpu 18095000 heap_bytes 2477872
+load-unit legalforms ns 159708 cpu 165000 heap_bytes 11016
+load-unit legalforms ns 162900 cpu 168000 heap_bytes 10856
+load-unit legalforms ns 176243 cpu 190000 heap_bytes 11016
+load-unit legalforms ns 155202 cpu 161000 heap_bytes 10856
+load-unit legalforms ns 171680 cpu 177000 heap_bytes 11016
+load-unit lexical ns 2162481614 cpu 2416712000 heap_bytes 124059592
+load-unit lexical ns 2130110219 cpu 2363618000 heap_bytes 124050472
+load-unit lexical ns 2136581062 cpu 2371853000 heap_bytes 124088160
+load-unit lexical ns 2163589027 cpu 2413523000 heap_bytes 124087912
+load-unit lexical ns 2165886447 cpu 2393389000 heap_bytes 124005408
+load-unit surnames ns 161205 cpu 166000 heap_bytes 11576
+load-unit surnames ns 124847 cpu 129000 heap_bytes 11464
+load-unit surnames ns 167015 cpu 172000 heap_bytes 11304
+load-unit surnames ns 114555 cpu 119000 heap_bytes 11304
+load-unit surnames ns 118788 cpu 155000 heap_bytes 11464
+# other programs used 1.05 cores during the round

@@ -1,5 +1,12 @@
 # The record of launchpad docs/platform/gears.md section 2.3, in the fields of devkit's README (candidates.yaml).
 lang: go
+load:
+  all: {ns: [2168140423], mem: [126513968]}
+  units:
+    - {unit: address, ns: [14589282], cpu: [18095000], mem: [2477648]}
+    - {unit: legalforms, ns: [162900], cpu: [168000], mem: [11016]}
+    - {unit: lexical, ns: [2162481614], cpu: [2393389000], mem: [124059592]}
+    - {unit: surnames, ns: [124847], cpu: [155000], mem: [11464]}
 functions:
   "姓名处理：按文化拆分与读音（名与姓的顺序、复合姓、父名、中文复姓与多音字姓氏、间隔号）":
     - part: 人名拆分
