@@ -1,6 +1,8 @@
 # names
 
-- 契约：[`contract/openapi.yaml`](contract/openapi.yaml)；清单：[`gear.yaml`](gear.yaml)。改了契约后跑 `go generate ./gen/...`，再 `go mod tidy`：骨架没有操作，`gen/` 不引用 `github.com/go-faster/errors` 与 `github.com/go-faster/jx`，它们在 `go.mod` 里是 `// indirect`；第一个操作生成后 `gen/` 直接引用它们，`go mod tidy` 把它们改成直接依赖，不提交这一步 gearcheck 的整洁检查就失败。
+人名与企业名称：按文化把人名拆成名、姓、父名等部分并读成拉丁字母，在企业名称里找出组织形式（大类与国家）并拆出中国名称的地区、字号、行业。每个操作收一批值（最多 1000 个），按顺序给出每个值的结果；拆不开、读不出是正常的结果（`problems`），不是错误。不记录请求的内容（人名是个人信息）。
+
+- 契约：[`contract/openapi.yaml`](contract/openapi.yaml)；清单：[`gear.yaml`](gear.yaml)。改了契约后跑 `go generate ./gen/...`，再 `go mod tidy`。
 - 各语言的实现都要通过的用例：`tests/cases/<操作>.json`，一个操作一个文件（`operation`、`cases`）。每个用例是一批里的一项：`params` 是整批共用的参数，`gear_test.go` 的 `batch` 写明哪几个字段组成请求里的一项（`a_text:a` 把用例的 `a_text` 放进那一项的 `a`；只写一个不带 `:` 的字段时，那一项就是这个字段的值本身），其余字段是这一项的结果；`batch` 的字段为空时，用例的 `request` 是整个请求，其余字段是整个响应。`note` 是用例的说明，不参与比较。用例里的数读成 `json.Number`，保留原文（`1.10` 不变成 `1.1`）原样发出；结果与用例按数值精确比、不按写法（`1.1` 等于 `1.10`，超出 float64 精度的整数也分得开）——读与比只在 `internal/casejson`，`gear_test.go` 与 `bench/` 都用它。同一组 `params` 的用例合成一批发出，超过契约里那个字段的 `maxItems` 时分成几批。
 - Go：`github.com/ZhijieGears/names`；`names.New(数据目录, 配置)` 实现生成的 `gen.Handler`，`Open`、`Handler`、`Manifest` 与 `New` 的签名每个 Gear 都一样（没有数据的也收数据目录、不用它；gearcheck 核对），launchpad 在进程内直接调，远程调用用 `gen.Client`，签名相同。操作的错误响应引用契约里的 `#/components/responses/Problem`，`Gear.NewError` 用 `gearkit.ProblemFor` 填它。
 - 单独运行：`gear-names serve --socket PATH` 或 `--port N`，有数据时加 `--data DIR`，有模型时加 `--models DIR`，配置用 `--config FILE`；`/healthz`、`/manifest` 与 `Gear-Timeout` 头来自 [gearkit](https://github.com/ZhijieGears/gearkit)。
@@ -11,6 +13,20 @@
 - 测试用发布了的数据包，不在每次运行时重建数据或重新生成表：要从代码或来源建出来的，缓存在临时目录之外、以输入的哈希为键；生成的文件是不是最新的，只在 `TestGeneratedCasesAreCurrent` 里比一次（calendar 的整套测试由此从 28.9 s 降到 1.8 s）。
 - 比较分配次数的测试在 `-race` 下数不准（竞态检测时 `sync.Pool` 随机丢掉放回的对象）：这项比较放进一对文件，`//go:build !race` 的那份比，`//go:build race` 的那份只跳过这一项，其余照常跑。
 
+- 参照的输出存在 `tests/sources/`（launchpad `docs/platform/gears.md` 2.4 节），由 `bench/native/` 的程序写出（运行方法写在程序开头），`sources_test.go` 逐条与 Gear 比；契约有意不同的逐条写明原因，列出的不同已不存在、或没列出的不同都报错：
+  - [`nameparser/persons.json`](tests/sources/nameparser/persons.json)：nameparser 3.2.1 按用例的语言包拆的名、中间名与姓（`nameparser_vectors.py`）。
+  - [`pinyin-pro/readings.json`](tests/sources/pinyin-pro/readings.json)：pinyin-pro 3.29.5 姓氏模式的中文人名拼音（`pinyin-pro/vectors.mjs`，先在那个目录 `npm ci`）。
+  - [`icu/readings.json`](tests/sources/icu/readings.json)：ICU4J 77.1 的 CLDR 转写 Han-Latin/Names 给的中文人名拼音（`icu/IcuNamesVectors.java`，要 Java 与 icu4j-77.1.jar）。
+  - [`cleanco/companies.json`](tests/sources/cleanco/companies.json)：cleanco 2.3 去掉组织形式后的名称（`cleanco_vectors.py`）。
+  - [`companynameparser/cn.json`](tests/sources/companynameparser/cn.json)：companynameparser 0.1.8 拆出的中国名称的地点、品牌、行业（`companynameparser_vectors.py`）。
+
+## 调用的 Gear 与数据
+
+- `needs`：[lexical](https://github.com/ZhijieGears/lexical)（主版本 0）读人名：中文名的拼音（`toPinyin`）、韩文与日文假名的罗马字（`romanize`）；[address](https://github.com/ZhijieGears/address)（主版本 0，它再 `needs` identifier）把中国企业名称开头或括号里的地名读成行政区划（`parseAddresses`）。中间结果离开姓名与企业名称就没有意义，所以由 Gear 调，不由 launchpad 组合；拼音词典与区划表都只在各自的 Gear 里，这里不另带一份（launchpad `docs/platform/gears.md` 2.2 节）。只在要读音时才用到 lexical、只在中国名称里才用到 address，两者都是加载单位，可以配成懒加载。lexical 现在还不能把它自己的单位配成懒加载，所以带上 lexical 就在启动时加载它的全部数据（lexical 自己量的读数：装上全部语言时 1.9 s、124 MB）。address 有它自己读人名的规则，不调 names：依赖的方向是 names 调 address。
+- 数据包（`go run ./data/build`，用法见 gearkit 的 README；来源的存档在 `data/<表>/sources`）：
+  - `surnames`：中文姓氏（单姓与复姓，简体与繁体）与它们作为姓的读音，55 KB，整包。两个来源：pinyin-pro 3.29.5 的姓氏表（MIT，约 490 个，带声调，如单 shàn、尉迟 yù chí）与 Chinese Surnames Dataset（CC BY 4.0，1024 个，不带声调）；两边都有的用 pinyin-pro 的读音（不带声调的拼写只在折、召、六上不同，CLDR 的 Han-Latin/Names 与 pinyin-pro 一致）。只有不带声调的读音时，从 lexical 给的这个字的各个读音里挑拼写相同的那个（单读 shàn 而不是 dān）。用来认复姓与双姓、读多音字姓氏。
+  - `legalforms`：组织形式的写法（大小写、变音符、点与空格不算）与它们代表的组织形式（大类、国家、通常的缩写、当地语言的名称），约 31 KB，整包。以 tradename v0.1.3 的组织形式表（MIT，约 60 个国家的约 80 种组织形式）为底，加上按各国公司法整理的写法，每条在 `data/legalforms.go` 里写明法条：CN、ES、JP、KR、PT、BR、MX、AR、CL、CO、PE。一国的法律给出的写法替换 tradename 在同一写法下的这国的组织形式。不用 GLEIF 的 ELF 代码表，也不用由它派生的数据（rigour、fingerprints、corp-names 等），所以结果没有 ELF 代码；不在这些国家里的组织形式只认得各国通用的写法（Ltd、Co、JSC……）。
+
 功能目录分给这个 Gear 的功能：
 
 - 姓名处理：按文化拆分与读音（名与姓的顺序、复合姓、父名、中文复姓与多音字姓氏、间隔号）
@@ -20,14 +36,16 @@
 
 ## 候选与选择
 
-用 devkit 的 `gearbench` 量（用法与 `bench/` 的约定见 devkit 的 README），原始输出在 `bench/results/`；报“可以测了”之前跑 `gearbench -check <部分名>…`。`bench/` 的分工：
+四个部分都只有自己写的用例全过，所以都“适配已定，不测”，只量加载的读数（每个部分的候选与理由见 [`candidates.yaml`](candidates.yaml)）：
 
-- `bench/cases`：每个部分的用例，`Sources[<部分名>] = cases.Source{…}`：`File` 是 `tests/cases/` 下的文件，`Select` 从中挑；要靠程序生成的（太大不便提交，或由参数造出来）写 `Generate`，接在选出的之后，只用生成的时不写 `File`。
-- `bench/adapt/<候选>`：每个候选怎样调，`Prepare(用例) 输入` 与 `Run(输入) 结果`。把用例变成候选要的输入（编码、组请求、建对象）都放在 `Prepare` 里：每个用例只做一次、在计时之外，计时的只有 `Run`；不要在 `Run` 里再按用例内容找缓存。
-- `bench/compare/parts.go`：每个部分的 `Part`，列出候选（`Name`、`Footprint`、它的 `Prepare` 与 `Run`；没通过适配、不计时的候选不写 `Footprint`，只跑正确性测试，`bench/list` 照样列出它、程序名留空）；结果不能按 JSON 原样比的（像素、有损编码）写 `Check`，代替原样比较。
-- `bench/footprint/<程序>/main.go`：只有一行 `measure.Run(<部分名>, <候选>.Prepare, <候选>.Run)`，`baseline` 是 `measure.Run("", nil, nil)`；经 cgo 在 C 的堆上分配的候选用 `cheap.RunC`（`bench/footprint/measure/cheap`，把 glibc `mallinfo2` 量到的 C 堆的增长加进读数，只有它要 C 编译器；没有这种候选的 Gear 删掉 `cheap/`，别的不用改）。`measure` 带着每个程序共有的部分（Gear 的 `gen`、读用例），所以 `baseline` 不会比候选重；测试守着每个程序都从 `measure` 起。
-- `bench/load`：量加载（`gearbench -load`）：装上已发布的数据包，项目提供的表（`gear.yaml` 的 `provided`）从 `tests/data/<表>.csv` 的样例行建出来。
-- 别的语言按原生方式量的候选列在 `bench/native.yaml`。
+- 人名拆分：nameparser 3.2.1 最全（各语言包、昵称、婚前姓），用例 21/27，是差分参照；不认空格隔开的双姓、pt 的两个姓、阿拉伯的 kunya 与 nasab、匈牙利语的姓在前、大写写的姓，且是 LGPL。别的候选只做英语姓名。
+- 人名读音：pinyin-pro 3.29.5 的姓氏模式与 ICU 的 Han-Latin/Names 读对了全部中文用例的音节，两者都是参照（pinyin-pro 也是 `surnames` 数据包的来源之一）；都没有 GB/T 28039 的写法、韩文名的规则与日文，要 Node.js 或 JVM/ICU。python-pinyin 没有姓氏读音（曾读成 céng）；韩文的几个库都把名的音节之间的音变写出来（한복남 hanbongnam）。
+- 组织形式：cleanco 2.3 是参照（只比去掉组织形式后的名称，8/14）；tradename 的表是数据的底（11/14，没有日文与韩文）。不用 GLEIF 的 ELF 代码表与由它派生的数据。
+- 中文企业名称拆分：companynameparser 0.1.8 是参照，4/7，2022 年后没有更新。
+
+该复查的时候：tradename 的组织形式表更新、或要加一个国家时重建 `legalforms`；nameparser 加了按文化的规则（双姓、两个姓、父名）时再比人名拆分；lexical 改了拼音词典时重跑读音的参照。
+
+`bench/` 的分工（devkit 的 README）：`bench/cases` 按部分从 `tests/cases/` 挑用例，`bench/adapt/owngear` 调自己的实现，`bench/compare/parts.go` 列每个部分的候选（都只有自己写的，不计时），`bench/load` 量加载（装上已发布的数据包与 `needs` 的 Gear 的数据）。
 
 ## 版本
 

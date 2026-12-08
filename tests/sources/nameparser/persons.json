@@ -1,0 +1,543 @@
+{
+ "reference": {
+  "name": "nameparser",
+  "version": "3.2.1",
+  "runtime": "CPython 3.15.0",
+  "settings": "parser_for(the locale pack of the case's language) or Parser(); title, given, middle, family and suffix kept"
+ },
+ "vectors": [
+  {
+   "value": "王芳",
+   "params": {
+    "reading": true
+   },
+   "title": "",
+   "given": "芳",
+   "middle": "",
+   "family": "王",
+   "suffix": ""
+  },
+  {
+   "value": "杨为民",
+   "params": {
+    "reading": true
+   },
+   "title": "",
+   "given": "为民",
+   "middle": "",
+   "family": "杨",
+   "suffix": ""
+  },
+  {
+   "value": "罗常培",
+   "params": {
+    "reading": true
+   },
+   "title": "",
+   "given": "常培",
+   "middle": "",
+   "family": "罗",
+   "suffix": ""
+  },
+  {
+   "value": "欧阳文",
+   "params": {
+    "reading": true
+   },
+   "title": "",
+   "given": "文",
+   "middle": "",
+   "family": "欧阳",
+   "suffix": ""
+  },
+  {
+   "value": "吕略",
+   "params": {
+    "reading": true
+   },
+   "title": "",
+   "given": "略",
+   "middle": "",
+   "family": "吕",
+   "suffix": ""
+  },
+  {
+   "value": "赵平安",
+   "params": {
+    "reading": true
+   },
+   "title": "",
+   "given": "平安",
+   "middle": "",
+   "family": "赵",
+   "suffix": ""
+  },
+  {
+   "value": "刘杨 帆",
+   "params": {
+    "reading": true
+   },
+   "title": "",
+   "given": "杨",
+   "middle": "帆",
+   "family": "刘",
+   "suffix": ""
+  },
+  {
+   "value": "郑李淑芳",
+   "params": {
+    "reading": true
+   },
+   "title": "",
+   "given": "淑芳",
+   "middle": "",
+   "family": "郑李",
+   "suffix": ""
+  },
+  {
+   "value": "项司徒 文良",
+   "params": {
+    "reading": true
+   },
+   "title": "",
+   "given": "司徒",
+   "middle": "文良",
+   "family": "项",
+   "suffix": ""
+  },
+  {
+   "value": "东方岳 峰",
+   "params": {
+    "reading": true
+   },
+   "title": "",
+   "given": "岳",
+   "middle": "峰",
+   "family": "东方",
+   "suffix": ""
+  },
+  {
+   "value": "岳飞",
+   "params": {
+    "reading": true
+   },
+   "title": "",
+   "given": "飞",
+   "middle": "",
+   "family": "岳",
+   "suffix": ""
+  },
+  {
+   "value": "上官晓月",
+   "params": {
+    "reading": true,
+    "tones": false
+   },
+   "title": "",
+   "given": "晓月",
+   "middle": "",
+   "family": "上官",
+   "suffix": ""
+  },
+  {
+   "value": "曾国藩",
+   "params": {
+    "reading": true
+   },
+   "title": "",
+   "given": "国藩",
+   "middle": "",
+   "family": "曾",
+   "suffix": ""
+  },
+  {
+   "value": "解缙",
+   "params": {
+    "reading": true
+   },
+   "title": "",
+   "given": "缙",
+   "middle": "",
+   "family": "解",
+   "suffix": ""
+  },
+  {
+   "value": "单田芳",
+   "params": {
+    "reading": true
+   },
+   "title": "",
+   "given": "田芳",
+   "middle": "",
+   "family": "单",
+   "suffix": ""
+  },
+  {
+   "value": "仇英",
+   "params": {
+    "reading": true
+   },
+   "title": "",
+   "given": "英",
+   "middle": "",
+   "family": "仇",
+   "suffix": ""
+  },
+  {
+   "value": "翟志刚",
+   "params": {
+    "reading": true
+   },
+   "title": "",
+   "given": "志刚",
+   "middle": "",
+   "family": "翟",
+   "suffix": ""
+  },
+  {
+   "value": "诸葛亮",
+   "params": {
+    "reading": true
+   },
+   "title": "",
+   "given": "亮",
+   "middle": "",
+   "family": "诸葛",
+   "suffix": ""
+  },
+  {
+   "value": "王先生",
+   "params": {},
+   "title": "",
+   "given": "",
+   "middle": "",
+   "family": "王",
+   "suffix": "先生"
+  },
+  {
+   "value": "海伦·凯勒",
+   "params": {
+    "reading": true
+   },
+   "title": "",
+   "given": "海伦",
+   "middle": "",
+   "family": "凯勒",
+   "suffix": ""
+  },
+  {
+   "value": "海伦・凯勒",
+   "params": {},
+   "title": "",
+   "given": "凯勒",
+   "middle": "",
+   "family": "海伦",
+   "suffix": ""
+  },
+  {
+   "value": "민용하",
+   "params": {
+    "reading": true
+   },
+   "title": "",
+   "given": "용하",
+   "middle": "",
+   "family": "민",
+   "suffix": ""
+  },
+  {
+   "value": "송나리",
+   "params": {
+    "reading": true
+   },
+   "title": "",
+   "given": "나리",
+   "middle": "",
+   "family": "송",
+   "suffix": ""
+  },
+  {
+   "value": "한복남",
+   "params": {
+    "reading": true
+   },
+   "title": "",
+   "given": "복남",
+   "middle": "",
+   "family": "한",
+   "suffix": ""
+  },
+  {
+   "value": "홍빛나",
+   "params": {
+    "reading": true
+   },
+   "title": "",
+   "given": "빛나",
+   "middle": "",
+   "family": "홍",
+   "suffix": ""
+  },
+  {
+   "value": "山田太郎",
+   "params": {
+    "language": "ja"
+   },
+   "title": "",
+   "given": "",
+   "middle": "",
+   "family": "山田太郎",
+   "suffix": ""
+  },
+  {
+   "value": "John Ronald Reuel Tolkien",
+   "params": {},
+   "title": "",
+   "given": "John",
+   "middle": "Ronald Reuel",
+   "family": "Tolkien",
+   "suffix": ""
+  },
+  {
+   "value": "Tolkien, John Ronald Reuel",
+   "params": {},
+   "title": "",
+   "given": "John",
+   "middle": "Ronald Reuel",
+   "family": "Tolkien",
+   "suffix": ""
+  },
+  {
+   "value": "Martin Luther King Jr.",
+   "params": {},
+   "title": "",
+   "given": "Martin",
+   "middle": "Luther",
+   "family": "King",
+   "suffix": "Jr."
+  },
+  {
+   "value": "Dr. Martin Luther King Jr., PhD",
+   "params": {},
+   "title": "Dr.",
+   "given": "Martin",
+   "middle": "Luther",
+   "family": "King",
+   "suffix": "Jr., PhD"
+  },
+  {
+   "value": "Vincent van Gogh",
+   "params": {
+    "language": "nl"
+   },
+   "title": "",
+   "given": "Vincent",
+   "middle": "",
+   "family": "van Gogh",
+   "suffix": ""
+  },
+  {
+   "value": "Ursula von der Leyen",
+   "params": {
+    "language": "de"
+   },
+   "title": "",
+   "given": "Ursula",
+   "middle": "",
+   "family": "von der Leyen",
+   "suffix": ""
+  },
+  {
+   "value": "Charles de Gaulle",
+   "params": {
+    "language": "fr"
+   },
+   "title": "",
+   "given": "Charles",
+   "middle": "",
+   "family": "de Gaulle",
+   "suffix": ""
+  },
+  {
+   "value": "DE GAULLE Charles",
+   "params": {
+    "language": "fr"
+   },
+   "title": "",
+   "given": "",
+   "middle": "",
+   "family": "DE GAULLE Charles",
+   "suffix": ""
+  },
+  {
+   "value": "José Luis Rodríguez Zapatero",
+   "params": {
+    "language": "es"
+   },
+   "title": "",
+   "given": "José",
+   "middle": "Luis",
+   "family": "Rodríguez Zapatero",
+   "suffix": ""
+  },
+  {
+   "value": "Federico García Lorca",
+   "params": {
+    "language": "es"
+   },
+   "title": "",
+   "given": "Federico",
+   "middle": "",
+   "family": "García Lorca",
+   "suffix": ""
+  },
+  {
+   "value": "José Ortega y Gasset",
+   "params": {
+    "language": "es"
+   },
+   "title": "",
+   "given": "José",
+   "middle": "",
+   "family": "Ortega y Gasset",
+   "suffix": ""
+  },
+  {
+   "value": "Sra. Dña. María Teresa Fernández de la Vega Sanz",
+   "params": {
+    "language": "es"
+   },
+   "title": "Sra. Dña.",
+   "given": "María",
+   "middle": "Teresa Fernández",
+   "family": "de la Vega Sanz",
+   "suffix": ""
+  },
+  {
+   "value": "RODRÍGUEZ ZAPATERO, José Luis",
+   "params": {
+    "language": "es"
+   },
+   "title": "",
+   "given": "José",
+   "middle": "Luis",
+   "family": "RODRÍGUEZ ZAPATERO",
+   "suffix": ""
+  },
+  {
+   "value": "Luís Vaz de Camões",
+   "params": {
+    "language": "pt"
+   },
+   "title": "",
+   "given": "Luís",
+   "middle": "Vaz",
+   "family": "de Camões",
+   "suffix": ""
+  },
+  {
+   "value": "Иван Сергеевич Тургенев",
+   "params": {},
+   "title": "",
+   "given": "Иван",
+   "middle": "Сергеевич",
+   "family": "Тургенев",
+   "suffix": ""
+  },
+  {
+   "value": "Тургенев Иван Сергеевич",
+   "params": {},
+   "title": "",
+   "given": "Иван",
+   "middle": "Сергеевич",
+   "family": "Тургенев",
+   "suffix": ""
+  },
+  {
+   "value": "Ivan Sergeyevich Turgenev",
+   "params": {
+    "language": "ru"
+   },
+   "title": "",
+   "given": "Ivan",
+   "middle": "Sergeyevich",
+   "family": "Turgenev",
+   "suffix": ""
+  },
+  {
+   "value": "Jóhanna Sigurðardóttir",
+   "params": {
+    "language": "is"
+   },
+   "title": "",
+   "given": "Jóhanna",
+   "middle": "",
+   "family": "Sigurðardóttir",
+   "suffix": ""
+  },
+  {
+   "value": "Halldór Laxness",
+   "params": {
+    "language": "is"
+   },
+   "title": "",
+   "given": "Halldór",
+   "middle": "",
+   "family": "Laxness",
+   "suffix": ""
+  },
+  {
+   "value": "Abu Abdullah Muhammad ibn Ismail al-Bukhari",
+   "params": {
+    "language": "ar"
+   },
+   "title": "",
+   "given": "Abu Abdullah",
+   "middle": "Muhammad",
+   "family": "ibn Ismail al-Bukhari",
+   "suffix": ""
+  },
+  {
+   "value": "Mohammed bin Salman Al Saud",
+   "params": {
+    "language": "ar"
+   },
+   "title": "",
+   "given": "Mohammed",
+   "middle": "bin Salman",
+   "family": "Al Saud",
+   "suffix": ""
+  },
+  {
+   "value": "محمد بن سلمان آل سعود",
+   "params": {},
+   "title": "",
+   "given": "محمد",
+   "middle": "بن سلمان",
+   "family": "آل سعود",
+   "suffix": ""
+  },
+  {
+   "value": "Nguyễn Tấn Dũng",
+   "params": {
+    "language": "vi"
+   },
+   "title": "",
+   "given": "Dũng",
+   "middle": "Tấn",
+   "family": "Nguyễn",
+   "suffix": ""
+  },
+  {
+   "value": "Bartók Béla",
+   "params": {
+    "language": "hu"
+   },
+   "title": "",
+   "given": "Bartók",
+   "middle": "",
+   "family": "Béla",
+   "suffix": ""
+  }
+ ]
+}

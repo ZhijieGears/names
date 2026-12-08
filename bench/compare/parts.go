@@ -6,6 +6,7 @@ import (
 
 	"github.com/ZhijieGears/devkit/go/bench"
 
+	"github.com/ZhijieGears/names/bench/adapt/owngear"
 	"github.com/ZhijieGears/names/bench/cases"
 	"github.com/ZhijieGears/names/internal/casejson"
 )
@@ -33,7 +34,18 @@ type Part struct {
 	Check      func(got any, k map[string]any) bool
 }
 
-var Parts []Part
+var Parts = []Part{
+	{Name: "人名拆分", Input: []string{"value"}, Candidates: []Candidate{own(owngear.PreparePersons, owngear.RunPersons)}},
+	{Name: "人名读音", Input: []string{"value"}, Candidates: []Candidate{own(owngear.PreparePersons, owngear.RunPersons)}},
+	{Name: "组织形式", Input: []string{"value"}, Candidates: []Candidate{own(owngear.PrepareCompanies, owngear.RunCompanies)}},
+	{Name: "中文企业名称拆分", Input: []string{"value"}, Candidates: []Candidate{own(owngear.PrepareCompanies, owngear.RunCompanies)}},
+}
+
+// own is the Gear's implementation: the only candidate of each part that passes every case, so it is not timed
+// (launchpad docs/platform/gears.md section 2.3, at least two fitting candidates) and has no footprint program.
+func own(prepare func(map[string]any) any, run func(any) any) Candidate {
+	return Candidate{Name: Own, Prepare: prepare, Run: run}
+}
 
 func Find(names []string) ([]Part, error) {
 	if len(names) == 0 {

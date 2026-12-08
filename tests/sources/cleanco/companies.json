@@ -1,0 +1,201 @@
+{
+ "reference": {
+  "name": "cleanco",
+  "version": "2.3",
+  "runtime": "CPython 3.15.0",
+  "settings": "basename(value) and matches(value, typesources()) with the default terms"
+ },
+ "vectors": [
+  {
+   "value": "Telefónica, S.A.",
+   "params": {
+    "country": "ES"
+   },
+   "basename": "Telefónica",
+   "types": [
+    "Corporation",
+    "Limited Liability Company"
+   ]
+  },
+  {
+   "value": "Industria de Diseño Textil SA",
+   "params": {
+    "country": "ES"
+   },
+   "basename": "Industria de Diseño Textil",
+   "types": [
+    "Limited Liability Company"
+   ]
+  },
+  {
+   "value": "Construcciones García S.L.U.",
+   "params": {
+    "country": "ES"
+   },
+   "basename": "Construcciones García S.L.U.",
+   "types": []
+  },
+  {
+   "value": "Bodegas Torres, Sociedad Limitada",
+   "params": {
+    "country": "ES"
+   },
+   "basename": "Bodegas Torres, Sociedad Limitada",
+   "types": []
+  },
+  {
+   "value": "Panadería Lola",
+   "params": {
+    "country": "ES"
+   },
+   "basename": "Panadería Lola",
+   "types": []
+  },
+  {
+   "value": "Siemens AG",
+   "params": {
+    "country": "DE"
+   },
+   "basename": "Siemens",
+   "types": [
+    "Corporation"
+   ]
+  },
+  {
+   "value": "トヨタ自動車株式会社",
+   "params": {
+    "country": "JP"
+   },
+   "basename": "トヨタ自動車株式会社",
+   "types": []
+  },
+  {
+   "value": "株式会社三菱UFJ銀行",
+   "params": {
+    "country": "JP"
+   },
+   "basename": "株式会社三菱UFJ銀行",
+   "types": []
+  },
+  {
+   "value": "주식회사 카카오",
+   "params": {
+    "country": "KR"
+   },
+   "basename": "주식회사 카카오",
+   "types": []
+  },
+  {
+   "value": "Petróleo Brasileiro S.A.",
+   "params": {
+    "country": "BR"
+   },
+   "basename": "Petróleo Brasileiro",
+   "types": [
+    "Corporation",
+    "Limited Liability Company"
+   ]
+  },
+  {
+   "value": "Cemex, S.A.B. de C.V.",
+   "params": {
+    "country": "MX"
+   },
+   "basename": "Cemex, S.A.B. de",
+   "types": [
+    "Limited Partnership"
+   ]
+  },
+  {
+   "value": "Falabella SpA",
+   "params": {
+    "country": "CL"
+   },
+   "basename": "Falabella",
+   "types": []
+  },
+  {
+   "value": "Rappi S.A.S.",
+   "params": {
+    "country": "CO"
+   },
+   "basename": "Rappi",
+   "types": [
+    "Limited Partnership"
+   ]
+  },
+  {
+   "value": "Siemens Lda.",
+   "params": {
+    "country": "PT"
+   },
+   "basename": "Siemens",
+   "types": [
+    "Limited"
+   ]
+  },
+  {
+   "value": "北京字节跳动科技有限公司",
+   "params": {
+    "country": "CN",
+    "date": "2026-12-01"
+   },
+   "basename": "北京字节跳动科技有限公司",
+   "types": []
+  },
+  {
+   "value": "深圳市腾讯计算机系统有限公司",
+   "params": {
+    "country": "CN",
+    "date": "2026-12-01"
+   },
+   "basename": "深圳市腾讯计算机系统有限公司",
+   "types": []
+  },
+  {
+   "value": "华为技术有限公司",
+   "params": {
+    "country": "CN",
+    "date": "2026-12-01"
+   },
+   "basename": "华为技术有限公司",
+   "types": []
+  },
+  {
+   "value": "小米科技有限责任公司",
+   "params": {
+    "country": "CN",
+    "date": "2026-12-01"
+   },
+   "basename": "小米科技有限责任公司",
+   "types": []
+  },
+  {
+   "value": "字节跳动（北京）科技有限公司",
+   "params": {
+    "country": "CN",
+    "date": "2026-12-01"
+   },
+   "basename": "字节跳动（北京）科技有限公司",
+   "types": []
+  },
+  {
+   "value": "中国工商银行股份有限公司北京市分行",
+   "params": {
+    "country": "CN",
+    "date": "2026-12-01"
+   },
+   "basename": "中国工商银行股份有限公司北京市分行",
+   "types": []
+  },
+  {
+   "value": "广州白云山医药集团股份有限公司",
+   "params": {
+    "country": "CN",
+    "date": "2026-12-01"
+   },
+   "basename": "广州白云山医药集团股份有限公司",
+   "types": []
+  }
+ ]
+}

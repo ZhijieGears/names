@@ -1,0 +1,21 @@
+{"reference": {"name": "ICU Han-Latin/Names", "version": "77.1.0.0", "runtime": "Java 25", "settings": "Transliterator.getInstance(Han-Latin/Names) on the value without spaces; tone marks removed when the case asks for no tones"},
+ "vectors": [
+  {"value": "王芳", "params": {"reading": true}, "reading": "wáng fāng"},
+  {"value": "杨为民", "params": {"reading": true}, "reading": "yáng wèi mín"},
+  {"value": "罗常培", "params": {"reading": true}, "reading": "luó cháng péi"},
+  {"value": "欧阳文", "params": {"reading": true}, "reading": "ōu yáng wén"},
+  {"value": "吕略", "params": {"reading": true}, "reading": "lǚ lüè"},
+  {"value": "赵平安", "params": {"reading": true}, "reading": "zhào píng ān"},
+  {"value": "刘杨 帆", "params": {"reading": true}, "reading": "liú yáng fān"},
+  {"value": "郑李淑芳", "params": {"reading": true}, "reading": "zhèng lǐ shū fāng"},
+  {"value": "项司徒 文良", "params": {"reading": true}, "reading": "xiàng sī tú wén liáng"},
+  {"value": "东方岳 峰", "params": {"reading": true}, "reading": "dōng fāng yuè fēng"},
+  {"value": "岳飞", "params": {"reading": true}, "reading": "yuè fēi"},
+  {"value": "上官晓月", "params": {"reading": true, "tones": false}, "reading": "shang guan xiao yue"},
+  {"value": "曾国藩", "params": {"reading": true}, "reading": "zēng guó fān"},
+  {"value": "解缙", "params": {"reading": true}, "reading": "xiè jìn"},
+  {"value": "单田芳", "params": {"reading": true}, "reading": "shàn tián fāng"},
+  {"value": "仇英", "params": {"reading": true}, "reading": "qiú yīng"},
+  {"value": "翟志刚", "params": {"reading": true}, "reading": "zhái zhì gāng"},
+  {"value": "诸葛亮", "params": {"reading": true}, "reading": "zhū gě liàng"}
+ ]}

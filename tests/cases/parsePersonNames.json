@@ -1,0 +1,947 @@
+{
+ "operation": "parsePersonNames",
+ "cases": [
+  {
+   "note": "zh single surname, GB/T 28039 5.1.1",
+   "source": "https://journals.xmu.edu.cn/download/bzgf/zhongguorenminghanyupinyinzimupinxieguize.pdf",
+   "params": {
+    "reading": true
+   },
+   "value": "王芳",
+   "language": "zh",
+   "order": "family_first",
+   "given": "芳",
+   "family": "王",
+   "surnames": [
+    "王"
+   ],
+   "reading": {
+    "text": "Wáng Fāng",
+    "family": "Wáng",
+    "given": "Fāng"
+   },
+   "problems": []
+  },
+  {
+   "note": "zh given name of two syllables joined, GB/T 28039 5.1.1",
+   "source": "https://journals.xmu.edu.cn/download/bzgf/zhongguorenminghanyupinyinzimupinxieguize.pdf",
+   "params": {
+    "reading": true
+   },
+   "value": "杨为民",
+   "language": "zh",
+   "order": "family_first",
+   "given": "为民",
+   "family": "杨",
+   "surnames": [
+    "杨"
+   ],
+   "reading": {
+    "text": "Yáng Wèimín",
+    "family": "Yáng",
+    "given": "Wèimín"
+   },
+   "problems": []
+  },
+  {
+   "note": "zh GB/T 28039 5.1.1 Luó Chángpéi",
+   "source": "https://journals.xmu.edu.cn/download/bzgf/zhongguorenminghanyupinyinzimupinxieguize.pdf",
+   "params": {
+    "reading": true
+   },
+   "value": "罗常培",
+   "language": "zh",
+   "order": "family_first",
+   "given": "常培",
+   "family": "罗",
+   "surnames": [
+    "罗"
+   ],
+   "reading": {
+    "text": "Luó Chángpéi",
+    "family": "Luó",
+    "given": "Chángpéi"
+   },
+   "problems": []
+  },
+  {
+   "note": "zh compound surname joined, GB/T 28039 5.1.1",
+   "source": "https://journals.xmu.edu.cn/download/bzgf/zhongguorenminghanyupinyinzimupinxieguize.pdf",
+   "params": {
+    "reading": true
+   },
+   "value": "欧阳文",
+   "language": "zh",
+   "order": "family_first",
+   "given": "文",
+   "family": "欧阳",
+   "surnames": [
+    "欧阳"
+   ],
+   "reading": {
+    "text": "Ōuyáng Wén",
+    "family": "Ōuyáng",
+    "given": "Wén"
+   },
+   "problems": []
+  },
+  {
+   "note": "zh ü kept, GB/T 28039 5.1.1",
+   "source": "https://journals.xmu.edu.cn/download/bzgf/zhongguorenminghanyupinyinzimupinxieguize.pdf",
+   "params": {
+    "reading": true
+   },
+   "value": "吕略",
+   "language": "zh",
+   "order": "family_first",
+   "given": "略",
+   "family": "吕",
+   "surnames": [
+    "吕"
+   ],
+   "reading": {
+    "text": "Lǚ Lüè",
+    "family": "Lǚ",
+    "given": "Lüè"
+   },
+   "problems": []
+  },
+  {
+   "note": "zh syllable-dividing mark before a, GB/T 28039 5.1.1",
+   "source": "https://journals.xmu.edu.cn/download/bzgf/zhongguorenminghanyupinyinzimupinxieguize.pdf",
+   "params": {
+    "reading": true
+   },
+   "value": "赵平安",
+   "language": "zh",
+   "order": "family_first",
+   "given": "平安",
+   "family": "赵",
+   "surnames": [
+    "赵"
+   ],
+   "reading": {
+    "text": "Zhào Píng'ān",
+    "family": "Zhào",
+    "given": "Píng'ān"
+   },
+   "problems": []
+  },
+  {
+   "note": "zh double surname given apart, hyphenated, GB/T 28039 5.1.2",
+   "source": "https://journals.xmu.edu.cn/download/bzgf/zhongguorenminghanyupinyinzimupinxieguize.pdf",
+   "params": {
+    "reading": true
+   },
+   "value": "刘杨 帆",
+   "language": "zh",
+   "order": "family_first",
+   "given": "帆",
+   "family": "刘杨",
+   "surnames": [
+    "刘",
+    "杨"
+   ],
+   "reading": {
+    "text": "Liú-Yáng Fān",
+    "family": "Liú-Yáng",
+    "given": "Fān"
+   },
+   "problems": []
+  },
+  {
+   "note": "zh four characters, two surnames: double surname, GB/T 28039 5.1.2",
+   "source": "https://journals.xmu.edu.cn/download/bzgf/zhongguorenminghanyupinyinzimupinxieguize.pdf",
+   "params": {
+    "reading": true
+   },
+   "value": "郑李淑芳",
+   "language": "zh",
+   "order": "family_first",
+   "given": "淑芳",
+   "family": "郑李",
+   "surnames": [
+    "郑",
+    "李"
+   ],
+   "reading": {
+    "text": "Zhèng-Lǐ Shūfāng",
+    "family": "Zhèng-Lǐ",
+    "given": "Shūfāng"
+   },
+   "problems": [
+    "ambiguous_split"
+   ]
+  },
+  {
+   "note": "zh double surname of a single and a compound surname, GB/T 28039 5.1.2",
+   "source": "https://journals.xmu.edu.cn/download/bzgf/zhongguorenminghanyupinyinzimupinxieguize.pdf",
+   "params": {
+    "reading": true
+   },
+   "value": "项司徒 文良",
+   "language": "zh",
+   "order": "family_first",
+   "given": "文良",
+   "family": "项司徒",
+   "surnames": [
+    "项",
+    "司徒"
+   ],
+   "reading": {
+    "text": "Xiàng-Sītú Wénliáng",
+    "family": "Xiàng-Sītú",
+    "given": "Wénliáng"
+   },
+   "problems": []
+  },
+  {
+   "note": "zh double surname of a compound and a single surname, GB/T 28039 5.1.2",
+   "source": "https://journals.xmu.edu.cn/download/bzgf/zhongguorenminghanyupinyinzimupinxieguize.pdf",
+   "params": {
+    "reading": true
+   },
+   "value": "东方岳 峰",
+   "language": "zh",
+   "order": "family_first",
+   "given": "峰",
+   "family": "东方岳",
+   "surnames": [
+    "东方",
+    "岳"
+   ],
+   "reading": {
+    "text": "Dōngfāng-Yuè Fēng",
+    "family": "Dōngfāng-Yuè",
+    "given": "Fēng"
+   },
+   "problems": []
+  },
+  {
+   "note": "zh single surname outside pinyin-pro's table",
+   "source": "https://en.wikipedia.org/wiki/Yue_Fei",
+   "params": {
+    "reading": true
+   },
+   "value": "岳飞",
+   "language": "zh",
+   "order": "family_first",
+   "given": "飞",
+   "family": "岳",
+   "surnames": [
+    "岳"
+   ],
+   "reading": {
+    "text": "Yuè Fēi",
+    "family": "Yuè",
+    "given": "Fēi"
+   },
+   "problems": []
+  },
+  {
+   "note": "zh without tone marks, GB/T 28039 5.1.5 (its capitals are an index convention, not read)",
+   "source": "https://journals.xmu.edu.cn/download/bzgf/zhongguorenminghanyupinyinzimupinxieguize.pdf",
+   "params": {
+    "reading": true,
+    "tones": false
+   },
+   "value": "上官晓月",
+   "language": "zh",
+   "order": "family_first",
+   "given": "晓月",
+   "family": "上官",
+   "surnames": [
+    "上官"
+   ],
+   "reading": {
+    "text": "Shangguan Xiaoyue",
+    "family": "Shangguan",
+    "given": "Xiaoyue"
+   },
+   "problems": []
+  },
+  {
+   "note": "zh polyphonic surname 曾 read zēng",
+   "source": "https://en.wikipedia.org/wiki/Zeng_Guofan",
+   "params": {
+    "reading": true
+   },
+   "value": "曾国藩",
+   "language": "zh",
+   "order": "family_first",
+   "given": "国藩",
+   "family": "曾",
+   "surnames": [
+    "曾"
+   ],
+   "reading": {
+    "text": "Zēng Guófān",
+    "family": "Zēng",
+    "given": "Guófān"
+   },
+   "problems": []
+  },
+  {
+   "note": "zh polyphonic surname 解 read xiè",
+   "source": "https://en.wikipedia.org/wiki/Xie_Jin",
+   "params": {
+    "reading": true
+   },
+   "value": "解缙",
+   "language": "zh",
+   "order": "family_first",
+   "given": "缙",
+   "family": "解",
+   "surnames": [
+    "解"
+   ],
+   "reading": {
+    "text": "Xiè Jìn",
+    "family": "Xiè",
+    "given": "Jìn"
+   },
+   "problems": []
+  },
+  {
+   "note": "zh polyphonic surname 单 read shàn",
+   "source": "https://en.wikipedia.org/wiki/Shan_Tianfang",
+   "params": {
+    "reading": true
+   },
+   "value": "单田芳",
+   "language": "zh",
+   "order": "family_first",
+   "given": "田芳",
+   "family": "单",
+   "surnames": [
+    "单"
+   ],
+   "reading": {
+    "text": "Shàn Tiánfāng",
+    "family": "Shàn",
+    "given": "Tiánfāng"
+   },
+   "problems": []
+  },
+  {
+   "note": "zh polyphonic surname 仇 read qiú",
+   "source": "https://en.wikipedia.org/wiki/Qiu_Ying",
+   "params": {
+    "reading": true
+   },
+   "value": "仇英",
+   "language": "zh",
+   "order": "family_first",
+   "given": "英",
+   "family": "仇",
+   "surnames": [
+    "仇"
+   ],
+   "reading": {
+    "text": "Qiú Yīng",
+    "family": "Qiú",
+    "given": "Yīng"
+   },
+   "problems": []
+  },
+  {
+   "note": "zh polyphonic surname 翟 read zhái",
+   "source": "https://en.wikipedia.org/wiki/Zhai_Zhigang",
+   "params": {
+    "reading": true
+   },
+   "value": "翟志刚",
+   "language": "zh",
+   "order": "family_first",
+   "given": "志刚",
+   "family": "翟",
+   "surnames": [
+    "翟"
+   ],
+   "reading": {
+    "text": "Zhái Zhìgāng",
+    "family": "Zhái",
+    "given": "Zhìgāng"
+   },
+   "problems": []
+  },
+  {
+   "note": "zh compound surname 诸葛",
+   "source": "https://en.wikipedia.org/wiki/Zhuge_Liang",
+   "params": {
+    "reading": true
+   },
+   "value": "诸葛亮",
+   "language": "zh",
+   "order": "family_first",
+   "given": "亮",
+   "family": "诸葛",
+   "surnames": [
+    "诸葛"
+   ],
+   "reading": {
+    "text": "Zhūgě Liàng",
+    "family": "Zhūgě",
+    "given": "Liàng"
+   },
+   "problems": []
+  },
+  {
+   "note": "zh title after the surname alone",
+   "source": "https://en.wikipedia.org/wiki/Chinese_honorifics",
+   "params": {},
+   "value": "王先生",
+   "problems": [],
+   "language": "zh",
+   "order": "family_first",
+   "titles": [
+    "先生"
+   ],
+   "given": "",
+   "family": "王",
+   "surnames": [
+    "王"
+   ]
+  },
+  {
+   "note": "zh transliterated name split by the middle dot (海伦·凯勒, Helen Keller)",
+   "source": "https://zh.wikipedia.org/wiki/%E9%96%93%E9%9A%94%E8%99%9F",
+   "params": {
+    "reading": true
+   },
+   "value": "海伦·凯勒",
+   "problems": [
+    "no_reading"
+   ],
+   "language": "zh",
+   "order": "given_first",
+   "given": "海伦",
+   "family": "凯勒",
+   "surnames": [
+    "凯勒"
+   ]
+  },
+  {
+   "note": "zh katakana middle dot typed for the 间隔号",
+   "source": "https://zh.wikipedia.org/wiki/%E9%96%93%E9%9A%94%E8%99%9F",
+   "params": {},
+   "value": "海伦・凯勒",
+   "problems": [],
+   "language": "zh",
+   "order": "given_first",
+   "given": "海伦",
+   "family": "凯勒",
+   "surnames": [
+    "凯勒"
+   ]
+  },
+  {
+   "note": "ko given-name syllables joined, RR 2000 chapter 3 article 4",
+   "source": "https://www.korean.go.kr/front_eng/roman/roman_01.do",
+   "params": {
+    "reading": true
+   },
+   "value": "민용하",
+   "problems": [],
+   "language": "ko",
+   "order": "family_first",
+   "given": "용하",
+   "family": "민",
+   "surnames": [
+    "민"
+   ],
+   "reading": {
+    "text": "Min Yongha",
+    "family": "Min",
+    "given": "Yongha"
+   }
+  },
+  {
+   "note": "ko RR 2000 Song Nari",
+   "source": "https://www.korean.go.kr/front_eng/roman/roman_01.do",
+   "params": {
+    "reading": true
+   },
+   "value": "송나리",
+   "problems": [],
+   "language": "ko",
+   "order": "family_first",
+   "given": "나리",
+   "family": "송",
+   "surnames": [
+    "송"
+   ],
+   "reading": {
+    "text": "Song Nari",
+    "family": "Song",
+    "given": "Nari"
+   }
+  },
+  {
+   "note": "ko no assimilation between given-name syllables, RR 2000 Han Boknam",
+   "source": "https://www.korean.go.kr/front_eng/roman/roman_01.do",
+   "params": {
+    "reading": true
+   },
+   "value": "한복남",
+   "problems": [],
+   "language": "ko",
+   "order": "family_first",
+   "given": "복남",
+   "family": "한",
+   "surnames": [
+    "한"
+   ],
+   "reading": {
+    "text": "Han Boknam",
+    "family": "Han",
+    "given": "Boknam"
+   }
+  },
+  {
+   "note": "ko RR 2000 Hong Bitna",
+   "source": "https://www.korean.go.kr/front_eng/roman/roman_01.do",
+   "params": {
+    "reading": true
+   },
+   "value": "홍빛나",
+   "problems": [],
+   "language": "ko",
+   "order": "family_first",
+   "given": "빛나",
+   "family": "홍",
+   "surnames": [
+    "홍"
+   ],
+   "reading": {
+    "text": "Hong Bitna",
+    "family": "Hong",
+    "given": "Bitna"
+   }
+  },
+  {
+   "note": "ja kanji without a space cannot be split",
+   "source": "https://en.wikipedia.org/wiki/Japanese_name",
+   "params": {
+    "language": "ja"
+   },
+   "value": "山田太郎",
+   "problems": [
+    "no_split"
+   ],
+   "language": "ja",
+   "order": "family_first",
+   "given": "山田太郎",
+   "family": "",
+   "surnames": []
+  },
+  {
+   "note": "Western given, middle and family names",
+   "source": "https://en.wikipedia.org/wiki/J._R._R._Tolkien",
+   "params": {},
+   "value": "John Ronald Reuel Tolkien",
+   "problems": [],
+   "language": "und",
+   "order": "given_first",
+   "given": "John",
+   "middle": "Ronald Reuel",
+   "family": "Tolkien",
+   "surnames": [
+    "Tolkien"
+   ]
+  },
+  {
+   "note": "Western family name before a comma",
+   "source": "https://en.wikipedia.org/wiki/J._R._R._Tolkien",
+   "params": {},
+   "value": "Tolkien, John Ronald Reuel",
+   "problems": [],
+   "language": "und",
+   "order": "family_first",
+   "given": "John",
+   "middle": "Ronald Reuel",
+   "family": "Tolkien",
+   "surnames": [
+    "Tolkien"
+   ]
+  },
+  {
+   "note": "Western generational suffix",
+   "source": "https://en.wikipedia.org/wiki/Martin_Luther_King_Jr.",
+   "params": {},
+   "value": "Martin Luther King Jr.",
+   "problems": [],
+   "language": "und",
+   "order": "given_first",
+   "given": "Martin",
+   "middle": "Luther",
+   "family": "King",
+   "surnames": [
+    "King"
+   ],
+   "suffixes": [
+    "Jr."
+   ]
+  },
+  {
+   "note": "Western title and post-nominal after a comma",
+   "source": "https://en.wikipedia.org/wiki/Martin_Luther_King_Jr.",
+   "params": {},
+   "value": "Dr. Martin Luther King Jr., PhD",
+   "problems": [],
+   "language": "und",
+   "order": "given_first",
+   "titles": [
+    "Dr."
+   ],
+   "given": "Martin",
+   "middle": "Luther",
+   "family": "King",
+   "surnames": [
+    "King"
+   ],
+   "suffixes": [
+    "Jr.",
+    "PhD"
+   ]
+  },
+  {
+   "note": "nl particle van with the family name",
+   "source": "https://en.wikipedia.org/wiki/Vincent_van_Gogh",
+   "params": {
+    "language": "nl"
+   },
+   "value": "Vincent van Gogh",
+   "problems": [],
+   "language": "nl",
+   "order": "given_first",
+   "given": "Vincent",
+   "family": "van Gogh",
+   "surnames": [
+    "van Gogh"
+   ],
+   "particle": "van"
+  },
+  {
+   "note": "de particles von der",
+   "source": "https://en.wikipedia.org/wiki/Ursula_von_der_Leyen",
+   "params": {
+    "language": "de"
+   },
+   "value": "Ursula von der Leyen",
+   "problems": [],
+   "language": "de",
+   "order": "given_first",
+   "given": "Ursula",
+   "family": "von der Leyen",
+   "surnames": [
+    "von der Leyen"
+   ],
+   "particle": "von der"
+  },
+  {
+   "note": "fr particle de",
+   "source": "https://en.wikipedia.org/wiki/Charles_de_Gaulle",
+   "params": {
+    "language": "fr"
+   },
+   "value": "Charles de Gaulle",
+   "problems": [],
+   "language": "fr",
+   "order": "given_first",
+   "given": "Charles",
+   "family": "de Gaulle",
+   "surnames": [
+    "de Gaulle"
+   ],
+   "particle": "de"
+  },
+  {
+   "note": "family name in capitals written first",
+   "source": "https://en.wikipedia.org/wiki/Charles_de_Gaulle",
+   "params": {
+    "language": "fr"
+   },
+   "value": "DE GAULLE Charles",
+   "problems": [],
+   "language": "fr",
+   "order": "family_first",
+   "given": "Charles",
+   "family": "DE GAULLE",
+   "surnames": [
+    "DE GAULLE"
+   ],
+   "particle": "DE"
+  },
+  {
+   "note": "es compound given name and two surnames",
+   "source": "https://en.wikipedia.org/wiki/Jos%C3%A9_Luis_Rodr%C3%ADguez_Zapatero",
+   "params": {
+    "language": "es"
+   },
+   "value": "José Luis Rodríguez Zapatero",
+   "problems": [],
+   "language": "es",
+   "order": "given_first",
+   "given": "José Luis",
+   "family": "Rodríguez Zapatero",
+   "surnames": [
+    "Rodríguez",
+    "Zapatero"
+   ]
+  },
+  {
+   "note": "es three words: two surnames taken, split ambiguous",
+   "source": "https://en.wikipedia.org/wiki/Federico_Garc%C3%ADa_Lorca",
+   "params": {
+    "language": "es"
+   },
+   "value": "Federico García Lorca",
+   "problems": [
+    "ambiguous_split"
+   ],
+   "language": "es",
+   "order": "given_first",
+   "given": "Federico",
+   "family": "García Lorca",
+   "surnames": [
+    "García",
+    "Lorca"
+   ]
+  },
+  {
+   "note": "es surnames joined by y",
+   "source": "https://en.wikipedia.org/wiki/Jos%C3%A9_Ortega_y_Gasset",
+   "params": {
+    "language": "es"
+   },
+   "value": "José Ortega y Gasset",
+   "problems": [],
+   "language": "es",
+   "order": "given_first",
+   "given": "José",
+   "family": "Ortega y Gasset",
+   "surnames": [
+    "Ortega",
+    "Gasset"
+   ]
+  },
+  {
+   "note": "es titles, particles inside the second surname",
+   "source": "https://en.wikipedia.org/wiki/Mar%C3%ADa_Teresa_Fern%C3%A1ndez_de_la_Vega",
+   "params": {
+    "language": "es"
+   },
+   "value": "Sra. Dña. María Teresa Fernández de la Vega Sanz",
+   "problems": [],
+   "language": "es",
+   "order": "given_first",
+   "titles": [
+    "Sra.",
+    "Dña."
+   ],
+   "given": "María Teresa Fernández",
+   "family": "de la Vega Sanz",
+   "surnames": [
+    "de la Vega",
+    "Sanz"
+   ],
+   "particle": "de la"
+  },
+  {
+   "note": "es family name first before a comma",
+   "source": "https://en.wikipedia.org/wiki/Jos%C3%A9_Luis_Rodr%C3%ADguez_Zapatero",
+   "params": {
+    "language": "es"
+   },
+   "value": "RODRÍGUEZ ZAPATERO, José Luis",
+   "problems": [],
+   "language": "es",
+   "order": "family_first",
+   "given": "José Luis",
+   "family": "RODRÍGUEZ ZAPATERO",
+   "surnames": [
+    "RODRÍGUEZ",
+    "ZAPATERO"
+   ]
+  },
+  {
+   "note": "pt two surnames, particle with the second",
+   "source": "https://en.wikipedia.org/wiki/Lu%C3%ADs_de_Cam%C3%B5es",
+   "params": {
+    "language": "pt"
+   },
+   "value": "Luís Vaz de Camões",
+   "problems": [],
+   "language": "pt",
+   "order": "given_first",
+   "given": "Luís",
+   "family": "Vaz de Camões",
+   "surnames": [
+    "Vaz",
+    "de Camões"
+   ]
+  },
+  {
+   "note": "ru given, patronymic, family",
+   "source": "https://en.wikipedia.org/wiki/Ivan_Turgenev",
+   "params": {},
+   "value": "Иван Сергеевич Тургенев",
+   "problems": [],
+   "language": "ru",
+   "order": "given_first",
+   "given": "Иван",
+   "patronymic": "Сергеевич",
+   "family": "Тургенев",
+   "surnames": [
+    "Тургенев"
+   ]
+  },
+  {
+   "note": "ru family name first, patronymic last",
+   "source": "https://en.wikipedia.org/wiki/Eastern_Slavic_naming_customs",
+   "params": {},
+   "value": "Тургенев Иван Сергеевич",
+   "problems": [],
+   "language": "ru",
+   "order": "family_first",
+   "given": "Иван",
+   "patronymic": "Сергеевич",
+   "family": "Тургенев",
+   "surnames": [
+    "Тургенев"
+   ]
+  },
+  {
+   "note": "ru in Latin letters with the language",
+   "source": "https://en.wikipedia.org/wiki/Ivan_Turgenev",
+   "params": {
+    "language": "ru"
+   },
+   "value": "Ivan Sergeyevich Turgenev",
+   "problems": [],
+   "language": "ru",
+   "order": "given_first",
+   "given": "Ivan",
+   "patronymic": "Sergeyevich",
+   "family": "Turgenev",
+   "surnames": [
+    "Turgenev"
+   ]
+  },
+  {
+   "note": "is patronymic, no family name",
+   "source": "https://en.wikipedia.org/wiki/J%C3%B3hanna_Sigur%C3%B0ard%C3%B3ttir",
+   "params": {
+    "language": "is"
+   },
+   "value": "Jóhanna Sigurðardóttir",
+   "problems": [],
+   "language": "is",
+   "order": "given_first",
+   "given": "Jóhanna",
+   "family": "",
+   "surnames": [],
+   "patronymic": "Sigurðardóttir"
+  },
+  {
+   "note": "is family name",
+   "source": "https://en.wikipedia.org/wiki/Halld%C3%B3r_Laxness",
+   "params": {
+    "language": "is"
+   },
+   "value": "Halldór Laxness",
+   "problems": [],
+   "language": "is",
+   "order": "given_first",
+   "given": "Halldór",
+   "family": "Laxness",
+   "surnames": [
+    "Laxness"
+   ]
+  },
+  {
+   "note": "ar kunya, nasab and nisba",
+   "source": "https://en.wikipedia.org/wiki/Muhammad_al-Bukhari",
+   "params": {
+    "language": "ar"
+   },
+   "value": "Abu Abdullah Muhammad ibn Ismail al-Bukhari",
+   "problems": [],
+   "language": "ar",
+   "order": "given_first",
+   "kunya": "Abu Abdullah",
+   "given": "Muhammad",
+   "patronymic": "ibn Ismail",
+   "family": "al-Bukhari",
+   "surnames": [
+    "al-Bukhari"
+   ]
+  },
+  {
+   "note": "ar nasab and the family name Al Saud",
+   "source": "https://en.wikipedia.org/wiki/Mohammed_bin_Salman",
+   "params": {
+    "language": "ar"
+   },
+   "value": "Mohammed bin Salman Al Saud",
+   "problems": [],
+   "language": "ar",
+   "order": "given_first",
+   "given": "Mohammed",
+   "patronymic": "bin Salman",
+   "family": "Al Saud",
+   "surnames": [
+    "Al Saud"
+   ]
+  },
+  {
+   "note": "ar in Arabic script",
+   "source": "https://en.wikipedia.org/wiki/Mohammed_bin_Salman",
+   "params": {},
+   "value": "محمد بن سلمان آل سعود",
+   "problems": [],
+   "language": "ar",
+   "order": "given_first",
+   "given": "محمد",
+   "patronymic": "بن سلمان",
+   "family": "آل سعود",
+   "surnames": [
+    "آل سعود"
+   ]
+  },
+  {
+   "note": "vi family, middle, given",
+   "source": "https://en.wikipedia.org/wiki/Nguy%E1%BB%85n_T%E1%BA%A5n_D%C5%A9ng",
+   "params": {
+    "language": "vi"
+   },
+   "value": "Nguyễn Tấn Dũng",
+   "problems": [],
+   "language": "vi",
+   "order": "family_first",
+   "given": "Dũng",
+   "middle": "Tấn",
+   "family": "Nguyễn",
+   "surnames": [
+    "Nguyễn"
+   ]
+  },
+  {
+   "note": "hu family name first",
+   "source": "https://en.wikipedia.org/wiki/B%C3%A9la_Bart%C3%B3k",
+   "params": {
+    "language": "hu"
+   },
+   "value": "Bartók Béla",
+   "problems": [],
+   "language": "hu",
+   "order": "family_first",
+   "given": "Béla",
+   "family": "Bartók",
+   "surnames": [
+    "Bartók"
+   ]
+  }
+ ]
+}

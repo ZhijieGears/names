@@ -5,8 +5,11 @@ go 1.27.4
 replace github.com/ZhijieGears/names => ../
 
 require (
+	github.com/ZhijieGears/address v0.1.0
 	github.com/ZhijieGears/devkit/go v0.16.0
 	github.com/ZhijieGears/gearkit/go v0.5.1
+	github.com/ZhijieGears/identifier/v3 v3.3.1
+	github.com/ZhijieGears/lexical v0.2.1
 	github.com/ZhijieGears/names v0.0.0
 )
 

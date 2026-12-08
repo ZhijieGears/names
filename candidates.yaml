@@ -1,5 +1,140 @@
 # The record of launchpad docs/platform/gears.md section 2.3, in the fields of devkit's README (candidates.yaml).
 lang: go
 functions:
-  "姓名处理：按文化拆分与读音（名与姓的顺序、复合姓、父名、中文复姓与多音字姓氏、间隔号）": []
-  "企业名称解析：组织形式（Ltd、GmbH、有限公司……）、字号、行业、地区": []
+  "姓名处理：按文化拆分与读音（名与姓的顺序、复合姓、父名、中文复姓与多音字姓氏、间隔号）":
+    - part: 人名拆分
+      status: 已选定
+      note: >-
+        parsePersonNames 不要读音时：按文化（请求的语言，或按文字推断）把姓名拆成称谓、名、中间名、姓（各个姓氏与前置词）、父名、kunya、后缀；
+        用例是 tests/cases/parsePersonNames.json 里不要读音的 27 条（西方、es、pt、ru、is、ar、vi、hu、ja、zh 的称谓与间隔号）
+      refs:
+        - {title: W3C Personal names around the world, url: https://www.w3.org/International/questions/qa-personal-names}
+        - {title: Ley 20/2011 del Registro Civil 第 49 条（两个姓）, url: https://www.boe.es/buscar/act.php?id=BOE-A-2011-12628}
+        - {title: GB/T 28039-2011 中国人名汉语拼音字母拼写规则（单姓、复姓、双姓）, url: https://journals.xmu.edu.cn/download/bzgf/zhongguorenminghanyupinyinzimupinxieguize.pdf}
+        - {title: 间隔号（GB/T 15834-2011 4.15）, url: https://zh.wikipedia.org/wiki/%E9%96%93%E9%9A%94%E8%99%9F}
+        - {title: "Wikipedia: Arabic name", url: https://en.wikipedia.org/wiki/Arabic_name}
+        - {title: "Wikipedia: Eastern Slavic naming customs", url: https://en.wikipedia.org/wiki/Eastern_Slavic_naming_customs}
+      search:
+        standard: none
+        complete: [nameparser, Namsor, Rosette]
+        used: [nameparser, humanparser]
+        best: {go: [gonameparts, vinser/parse-full-name, go-sdk/names], rust: [human-name], c_cpp: none, python: [nameparser, sinonym], java: [HumanNameParser.java], javascript: [humanparser, parse-full-name, namefully]}
+        new: [nameparser, sinonym]
+        sources: [pkg.go.dev, crates.io, PyPI, Maven Central, npm, GitHub, kb知识库]
+      rewrite: {condition: flawed, why: 所有候选都过不了全部用例（nameparser 3.2.1 最好也只有 21/27：不认双姓的空格写法、pt 的两个姓、阿拉伯的 kunya 与 nasab、匈牙利语的姓在前、大写的姓），而这些是规则写法不同，不是加一层适配能补的；自己写的 27/27，Go 进程内，没有别的运行时}
+      data: [surnames]
+      candidates:
+        - {own: true, lang: go, cases: 27/27, chosen: true, note: 适配已定，不测：用例全过的只有自己写的, uses: [golang.org/x/text v0.44.0]}
+        - {name: nameparser, project: https://github.com/derek73/python-nameparser, version: 3.2.1, lang: python, license: LGPL-2.1-or-later, roles: [reference], fit: {extras: 昵称、婚前姓、各语言的大量名与姓的词表、按语言包调整规则、歧义的说明, coverage: 默认西方，另有 ar、bn、cs、es、ga、gd、he、hi、hr、ja、mn、ms、my、ne、nl、pt、ru、sk、sl、tr、vi、zh 的语言包, released: "2026-12-01", commits: 100, license_use: none, deploy: Python 包，要 Python 运行时，经子进程或服务；纯 Python 无依赖, vulns: none}, cases: 21/27, note: 输出存在 tests/sources/nameparser/persons.json，sources_test.go 逐条比，不同的写明原因, why: 用例 21/27：不认空格隔开的双姓、pt 的两个姓、kunya 与 nasab、hu 的姓在前、大写的姓；LGPL 要先问维护者才能放进项目；要 Python 运行时}
+        - {name: probablepeople, project: https://github.com/datamade/probablepeople, version: 0.5.6, lang: python, license: MIT, fit: {extras: 同时标注公司名, coverage: 美国英语的人名, released: "2024-10-29", commits: 0, license_use: project, deploy: Python 包与 CRF 模型（python-crfsuite，C 扩展）, vulns: none}, why: 明显落后：只训练了美国英语的姓名，没有 es 的两个姓、父名、中日韩的姓名；近一年没有提交}
+        - {name: gonameparts, project: https://github.com/polera/gonameparts, version: 1.2, lang: go, license: MIT, fit: {extras: 昵称、别名（aka）, coverage: 英语的人名, released: "2024-09-03", commits: 0, license_use: project, deploy: 进程内，纯 Go, vulns: none}, why: 明显落后：只按英语的称谓、前置词与后缀拆，没有按文化的规则（两个姓、父名、姓在前、中日韩）；近一年没有提交}
+        - {name: human-name, project: https://github.com/djudd/human-name, version: 0.7.0, lang: rust, license: Apache-2.0, fit: {extras: 两个名字是否同一人的比较, coverage: 英语的人名, released: "2017-05-07", commits: 0, license_use: project, deploy: Rust crate，要编成 WASM 或单独的服务, vulns: none}, why: 明显落后：只做英语姓名；最近的发布在 2017 年}
+        - {name: HumanNameParser.java, project: https://github.com/tupilabs/HumanNameParser.java, version: 0.2, lang: java, license: MIT, fit: {extras: none, coverage: 英语的人名, released: "2020-07-08", commits: 0, license_use: project, deploy: JVM 服务, vulns: none}, why: 明显落后：只做英语姓名，近一年没有提交；为微秒级的功能起 JVM 不相称}
+        - {name: humanparser, project: https://github.com/chovy/humanparser, version: 2.7.0, lang: javascript, license: MIT, fit: {extras: 地址里的姓名, coverage: 英语的人名, released: "2026-07-31", commits: 7, license_use: project, deploy: Node.js 服务, vulns: none}, why: 明显落后：只做英语姓名（称谓、前置词、后缀）；要 Node.js 运行时}
+        - {name: parse-full-name, project: https://github.com/dschnelldavis/parse-full-name, version: 1.2.7, lang: javascript, license: MIT, fit: {extras: 昵称, coverage: 英语的人名, released: "2026-02-23", commits: 0, license_use: project, deploy: Node.js 服务, vulns: none}, why: 明显落后：只做英语姓名；要 Node.js 运行时}
+        - {name: namefully, project: https://github.com/ralflorent/namefully, version: 2.2.0, lang: javascript, license: MIT, fit: {extras: 按格式输出姓名、首字母, coverage: 拉丁字母的人名, released: "2026-03-20", commits: 2, license_use: project, deploy: Node.js 服务, vulns: none}, why: 明显落后：按词的位置拆，不认前置词与两个姓（实测 Vincent van Gogh 的 van 成了中间名、姓只剩 Gogh），没有父名、中日韩的规则；要 Node.js}
+        - {name: vinser/parse-full-name, project: https://github.com/vinser/parse-full-name, version: none, lang: go, license: BSD-3-Clause, fit: {extras: 昵称, coverage: 英语的人名, released: none, commits: 0, license_use: project, deploy: 进程内，纯 Go, vulns: none}, why: 明显落后：JavaScript 的 parse-full-name 的 Go 移植，同源的已判为只做英语姓名；没有发布过版本，近一年没有提交}
+        - {name: go-sdk/names, project: https://github.com/blend/go-sdk, version: none, lang: go, license: MIT, fit: {extras: none, coverage: 英语的人名, released: none, commits: none, license_use: project, deploy: 进程内，纯 Go, vulns: none}, why: 明显落后：只按英语的称谓、名、中间名、姓、后缀拆；仓库已不在 GitHub 上（2018 年的代码），没有维护}
+        - {name: sinonym, project: https://github.com/allenai/sinonym, version: 0.7.4, lang: python, license: Apache-2.0, fit: {extras: 判断拉丁字母写的名字是不是中国人名、统一成名在前的拼写（Liu Dehua → De-Hua Liu）、多种拼音系统, coverage: 中国人名（拉丁字母与汉字）, released: "2026-12-04", commits: 100, license_use: project, deploy: Python 包，要 Python 运行时, vulns: none}, why: 明显落后：只做中国人名，汉字的名字只给拉丁字母的拆分；实测把单田芳的姓读成 Dan、把郑李淑芳拆成姓郑与名 Fang-Shu-Li；没有别的文化的规则}
+        - {name: person-name, project: https://packagist.org/packages/lakm/person-name, version: 1.0.0, lang: php, license: MIT, fit: {extras: 按国家的习惯格式化姓名（全称、缩写、昵称）, coverage: 多国的姓名格式, released: "2025-09-08", commits: none, license_use: project, deploy: PHP 运行时与单独的服务, vulns: none}, why: 明显落后：PHP，要为微秒级的功能单独起 PHP 服务；它从已经分好的部分组装与格式化姓名，不从一段文字拆}
+        - {name: namae, project: https://github.com/berkmancenter/namae, version: 1.2.0, lang: ruby, license: AGPL-3.0 OR BSD-2-Clause, fit: {extras: 学术引用里的姓名列表, coverage: 英语与西方的人名, released: "2024-01-10", commits: 13, license_use: project, deploy: Ruby 运行时与单独的服务, vulns: none}, why: 明显落后：只做西方姓名（为文献引用写的语法）；要 Ruby 运行时}
+        - {name: Namsor, project: https://namsor.app, version: none, lang: none, license: none, fit: {extras: 按姓名猜性别、国籍、族裔, coverage: 全世界的姓名, released: none, commits: none, license_use: none, deploy: 别人托管的收费服务, vulns: none}, why: 硬性缺陷：商业的托管服务，Gear 不依赖别人托管的服务（launchpad docs/platform/gears.md 1.1 节），许可不能用}
+        - {name: Rosette, project: https://www.babelstreet.com/rosette, version: none, lang: none, license: none, fit: {extras: 多语言的姓名匹配与音译, coverage: 全世界的姓名, released: none, commits: none, license_use: none, deploy: 商业的服务或本地部署，要采购, vulns: none}, why: 硬性缺陷：商业软件（Babel Street），许可不能用}
+    - part: 人名读音
+      status: 已选定
+      note: >-
+        parsePersonNames 要读音时：中文按 GB/T 28039-2011（姓按姓氏读音，名由 lexical 的 toPinyin 按词读，复姓连写，双姓加连字符，隔音符号），
+        韩文按 2000 年的罗马字标记法（名的音节之间不写音变），日文假名按修订的平文式；用例是 tests/cases/parsePersonNames.json 里要读音的 23 条
+      refs:
+        - {title: GB/T 28039-2011 中国人名汉语拼音字母拼写规则, url: https://journals.xmu.edu.cn/download/bzgf/zhongguorenminghanyupinyinzimupinxieguize.pdf}
+        - {title: "Revised Romanization of Korean (2000): chapter 3 article 4", url: https://www.korean.go.kr/front_eng/roman/roman_01.do}
+        - {title: pinyin-pro 姓氏读音表（surnames 数据包的来源之一）, url: https://github.com/zh-lx/pinyin-pro/blob/3.29.5/packages/pinyin-pro/lib/data/surname.ts}
+        - {title: Chinese Surnames Dataset（surnames 数据包的来源之一，CC BY 4.0）, url: https://github.com/liziqing/chinese-surnames-dataset}
+        - {title: CLDR Han-Latin/Names, url: https://github.com/unicode-org/cldr/blob/main/common/transforms/Han-Latin-Names.xml}
+      search:
+        standard: [ICU Han-Latin/Names, ICU Hangul-Latin]
+        complete: [pinyin-pro]
+        used: [python-pinyin, pinyin-pro, pinyin]
+        best: {go: [go-pinyin, pinyin-golang], rust: [rust-pinyin, hangeul], c_cpp: [ICU Han-Latin/Names], python: [python-pinyin, korean-romanizer], java: [pinyin4j, houbb/pinyin, crizin/korean-romanizer], javascript: [pinyin-pro, pinyin, es-hangul]}
+        new: [es-hangul, "@romanize/korean"]
+        sources: [pkg.go.dev, crates.io, PyPI, Maven Central, npm, GitHub, kb知识库]
+      rewrite: {condition: flawed, why: 没有一个候选同时做姓氏读音与 GB/T 28039 的拼写（大写、复姓连写、双姓连字符、隔音符号）和韩文名的规则；pinyin-pro 读对了中文的 16 条，但没有韩文、日文，要 Node.js；自己写的只是把 surnames 数据包（取自 pinyin-pro）与 lexical 的 toPinyin、romanize 接起来，21/21}
+      data: [surnames]
+      candidates:
+        - {own: true, lang: go, cases: 23/23, chosen: true, note: 适配已定，不测：用例全过的只有自己写的, uses: [lexical v0.2.1（toPinyin、romanize，经 needs）]}
+        - {name: pinyin-pro, project: https://github.com/zh-lx/pinyin-pro, version: 3.29.5, lang: javascript, license: MIT, roles: [reference, blueprint], fit: {extras: 声母韵母、拼音匹配、繁体, coverage: 中文, released: "2026-10-10", commits: 100, license_use: project, deploy: Node.js 服务；为微秒级的功能单独起 Node.js 不相称, vulns: none}, cases: 18/23, note: 姓氏读音表是 surnames 数据包的来源之一；surname head 模式的输出存在 tests/sources/pinyin-pro/readings.json，中文的 18 条与自己写的全同, why: 用例 18/23：没有韩文、日文的读音，不按 GB/T 28039 写大写与连字符；要 Node.js 运行时}
+        - {name: python-pinyin, project: https://github.com/mozillazg/python-pinyin, version: 0.55.0, lang: python, license: MIT, fit: {extras: 注音符号、声母韵母等多种拼音风格, coverage: 中文, released: "2025-07-20", commits: 16, license_use: project, deploy: Python 包，要 Python 运行时, vulns: none}, cases: 13/23, why: 用例 13/23（中文 13/18）：没有姓氏读音，曾、解、单、仇、翟按词读成 céng、jiě、dān、chóu、dí；没有韩文、日文}
+        - {name: go-pinyin, project: https://github.com/mozillazg/go-pinyin, version: 0.21.0, lang: go, license: MIT, fit: {extras: 多种拼音风格, coverage: 中文, released: "2025-07-19", commits: 0, license_use: project, deploy: 进程内，纯 Go, vulns: none}, why: 明显落后：与 python-pinyin 同源（同一作者、同一份拼音数据），同样没有姓氏读音，而 python-pinyin 已经测过并落后}
+        - {name: rust-pinyin, project: https://github.com/mozillazg/rust-pinyin, lang: rust, version: 0.11.0, license: MIT, fit: {extras: none, coverage: 中文, released: "2026-01-01", commits: 11, license_use: project, deploy: Rust crate，要编成 WASM, vulns: none}, why: 明显落后：与 python-pinyin 同源，只给单字读音，没有词组与姓氏读音}
+        - {name: pinyin4j, project: https://sourceforge.net/projects/pinyin4j/, version: 2.5.1, lang: java, license: BSD-3-Clause, fit: {extras: 威妥玛、注音符号, coverage: 中文, released: "2016-03-15", commits: none, license_use: project, deploy: JVM 服务, vulns: none}, why: 明显落后：只给单字的全部读音，没有词组与姓氏读音；多年没有维护；要 JVM}
+        - {name: ICU Han-Latin/Names, project: https://github.com/unicode-org/icu, version: 77.1, lang: java, license: Unicode-3.0, roles: [reference], fit: {extras: 别的文字的音译、ICU 的全部功能, coverage: 中文的姓与人名（CLDR 的转写规则，姓氏的特殊读音约 40 个）, released: "2025-03-13", commits: 100, license_use: project, deploy: ICU4J 要 JVM；ICU4C 经 cgo 要 C++ 库, vulns: none}, cases: 18/23, note: 按拼音音节比；输出存在 tests/sources/icu/readings.json，中文的 18 条与自己写的全同（bench/native/icu/IcuNamesVectors.java）, why: 用例 18/23：中文的音节全对，但不按 GB/T 28039 写大写、连字符与隔音符号；没有韩文名的规则与日文；要 JVM 或 cgo 带 ICU}
+        - {name: ICU Hangul-Latin, project: https://github.com/unicode-org/icu, version: 77.1, lang: java, license: Unicode-3.0, fit: {extras: 可逆的转写, coverage: 韩文, released: "2025-03-13", commits: 100, license_use: project, deploy: ICU4J 要 JVM；ICU4C 经 cgo, vulns: none}, why: 明显落后：实测是逐字母的转写，不是罗马字标记法（한복남 写成 hanbognam、홍빛나 写成 hongbichna），不分姓与名}
+        - {name: pinyin, project: https://github.com/hotoo/pinyin, version: 4.0.0, lang: javascript, license: MIT, fit: {extras: 分词、多种拼音风格, coverage: 中文, released: "2025-05-21", commits: 4, license_use: project, deploy: Node.js 服务；为微秒级的功能单独起 Node.js 不相称, vulns: none}, why: 明显落后：surname 模式实测读对了曾、解、单、仇、翟、尉迟，与 pinyin-pro 相当，同样没有韩文、日文与 GB/T 28039 的写法，要 Node.js；pinyin-pro 已经测过并落后于同样的理由}
+        - {name: pinyin-golang, project: https://github.com/Lofanmi/pinyin-golang, version: none, lang: go, license: MIT, fit: {extras: none, coverage: 中文, released: none, commits: 0, license_use: project, deploy: 进程内，纯 Go, vulns: none}, why: 明显落后：只按字典给读音，没有姓氏读音模式；近一年没有提交}
+        - {name: houbb/pinyin, project: https://github.com/houbb/pinyin, version: none, lang: java, license: Apache-2.0, fit: {extras: 分词、繁简, coverage: 中文, released: none, commits: 0, license_use: project, deploy: JVM 服务, vulns: none}, why: 明显落后：没有姓氏读音模式，近一年没有提交；要 JVM}
+        - {name: es-hangul, project: https://github.com/toss/es-hangul, version: 2.4.0, lang: javascript, license: MIT, fit: {extras: 初声检索、组字、数字读法等韩文处理, coverage: 韩文, released: "2026-08-24", commits: 10, license_use: project, deploy: Node.js 服务, vulns: none}, why: 明显落后：romanize 实测按音变写（한복남 hanbongnam、민용하 minnyongha、홍빛나 hongbinna），不守罗马字标记法人名不写音变的规定，不分姓与名；要 Node.js}
+        - {name: "@romanize/korean", project: https://www.npmjs.com/package/@romanize/korean, version: 0.1.3, lang: javascript, license: MIT, fit: {extras: none, coverage: 韩文, released: "2025-05-24", commits: none, license_use: project, deploy: Node.js 服务, vulns: none}, why: 明显落后：实测同样写音变（한복남 hanbongnam、홍빛나 hongbinna），不分姓与名；要 Node.js}
+        - {name: crizin/korean-romanizer, project: https://github.com/crizin/korean-romanizer, version: 2.0.1, lang: java, license: MIT, fit: {extras: 按词的音变（README 说没有词典时做不全）, coverage: 韩文, released: none, commits: 1, license_use: project, deploy: JVM 服务, vulns: none}, why: 明显落后：为一个微秒级的功能起 JVM 服务不相称；lexical 已有罗马字标记法，自己写的只多了人名不写音变这一条}
+        - {name: hangeul, project: https://github.com/zaeleus/hangeul, version: none, lang: rust, license: MIT, fit: {extras: 组字与拆字, coverage: 韩文, released: "2019-04-17", commits: 0, license_use: project, deploy: Rust crate，要编成 WASM, vulns: none}, why: 明显落后：只做韩文字母的组合与拆分，没有罗马字标记法；2019 年后没有更新}
+        - {name: korean-romanizer, project: https://github.com/osori/korean-romanizer, version: none, lang: python, license: GPL-3.0, fit: {extras: none, coverage: 韩文, released: none, commits: 34, license_use: none, deploy: Python 包, vulns: none}, why: 硬性缺陷：GPL，不能用也不能当蓝本}
+        - {name: korean-romanizer-go, project: https://github.com/srevinsaju/korean-romanizer-go, version: none, lang: go, license: none, fit: {extras: none, coverage: 韩文, released: none, commits: 0, license_use: none, deploy: 进程内，纯 Go, vulns: none}, why: 硬性缺陷：没有写明许可证，又是 GPL 的 korean-romanizer 的移植}
+  "企业名称解析：组织形式（Ltd、GmbH、有限公司……）、字号、行业、地区":
+    - part: 组织形式
+      status: 已选定
+      note: >-
+        parseCompanyNames：在名称末尾（JP、KR、ID、VN、TH、RU、UA、BY、KZ 也在开头）找出组织形式，给出大类、国家、通常的缩写与当地语言的名称；
+        数据是 tradename 的组织形式表（MIT）加上按各国公司法整理的写法（CN、ES、JP、KR、PT、BR、MX、AR、CL、CO、PE），不用 GLEIF 的 ELF
+        代码表与由它派生的数据；覆盖：tradename 的约 60 个国家与这 11 国，别的国家只认得各国通用的写法（Ltd、Co、JSC……）；
+        用例是 tests/cases/parseCompanyNames.json 里不是 CN 的 14 条
+      refs:
+        - {title: tradename 的组织形式表（legal.py，MIT）, url: https://github.com/RealAoss/tradename/blob/63daf51ac683c7336af41c89640ca2f3ee523e37/src/tradename/legal.py}
+        - {title: Real Decreto Legislativo 1/2010（Ley de Sociedades de Capital）第 6、13 条, url: https://www.boe.es/buscar/act.php?id=BOE-A-2010-10544}
+        - {title: 会社法 第 6 条, url: https://laws.e-gov.go.jp/law/417AC0000000086}
+        - {title: 상법 제 19 조, url: https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%83%81%EB%B2%95}
+        - {title: Código das Sociedades Comerciais 第 200、270-B、275 条, url: https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/1986-34443975}
+        - {title: Ley General de Sociedades Mercantiles 第 59、88、215、260 条, url: https://www.diputados.gob.mx/LeyesBiblio/pdf/LGSM.pdf}
+        - {title: 企业名称登记管理规定实施办法（2023）第十二条, url: https://www.sz.gov.cn/cn/xxgk/zfxxgj/zcfg/content/post_10828557.html}
+      search:
+        standard: [lenu]
+        complete: [rigour, corp-names]
+        used: [cleanco]
+        best: {go: [gocd], rust: none, c_cpp: none, python: [cleanco, rigour, tradename], java: none, javascript: none}
+        new: [rigour, lenu, tradename, corp-names, open-legal-forms]
+        sources: [pkg.go.dev, crates.io, PyPI, Maven Central, npm, GitHub, GLEIF, kb知识库]
+      rewrite: {condition: flawed, why: 现成的实现没有一个认得全部用例（tradename 11/14，没有日文与韩文；cleanco 8/14），而且维护者定了不用 GLEIF 的 ELF 代码表与由它派生的数据（rigour、fingerprints、corp-names、iso-20275、open-legal-forms、lenu 都是）；以 tradename 的表（MIT）为底，按各国公司法补上它缺的，查表 14/14}
+      data: [legalforms]
+      candidates:
+        - {own: true, lang: go, cases: 14/14, chosen: true, note: 适配已定，不测：用例全过的只有自己写的}
+        - {name: cleanco, project: https://github.com/psolin/cleanco, version: "2.3", lang: python, license: MIT, roles: [reference], fit: {extras: 按国家列出可能的组织形式类别, coverage: 欧美与部分亚洲国家的拉丁字母写法, released: "2024-05-15", commits: 7, license_use: project, deploy: Python 包，要 Python 运行时, vulns: none}, cases: 8/14, note: 按去掉组织形式后的名称比；输出存在 tests/sources/cleanco/companies.json, why: 用例 8/14（只比名称）：没有 S.L.U.、Sociedad Limitada、S.A.B. de C.V.、日文与韩文的组织形式，不认写在开头的；只给大类}
+        - {name: rigour, project: https://github.com/opensanctions/rigour, version: 2.6.3, lang: python, license: MIT, fit: {extras: 组织类型的通用分类与多语言写法、人名与组织名的其它规范化, coverage: 全世界的多种语言, released: "2026-11-29", commits: 100, license_use: project, deploy: Python 包，依赖 normality 与 PyICU（要 ICU 与编译），本机按 uv 装不上, vulns: none}, why: 不能当数据来源：它的组织类型表 org_types.yml 是 2025-04-07 从 fingerprints 搬来的（提交 6369d9226），而 fingerprints 的 types.yml 由 tools/fetch_and_build.py 从 GLEIF 的 ELF 代码表与 OCCRP 的表生成，维护者已定不用 ELF 代码表；代码本身不给 ELF 代码与有效期，依赖 PyICU}
+        - {name: fingerprints, project: https://github.com/opensanctions/fingerprints, version: 1.3.1, lang: python, license: MIT, fit: {extras: 名称指纹, coverage: 多种语言, released: "2025-08-01", commits: 0, license_use: project, deploy: Python 包，要 PyICU, vulns: none}, why: 明显落后：同一作者的旧库，组织类型已移进 rigour}
+        - {name: lenu, project: https://github.com/Sociovestix/lenu, version: 0.3.1, lang: python, license: CC0-1.0, fit: {extras: 对没有写组织形式的名称也按模型猜 ELF 代码, coverage: 训练过的法域（每个一个模型）, released: "2024-06-18", commits: 0, license_use: project, deploy: PyTorch 与 Hugging Face 上每个法域一个 Transformer 模型，要 GPU 或几百 MB 内存, vulns: none}, why: 不能用：模型按 GLEIF 的 ELF 代码表训练、输出 ELF 代码，维护者已定不用；靠模型猜，同一写法不保证同一答案；为查表能完成的功能带 PyTorch 与模型，部署成本不相称}
+        - {name: probablepeople, project: https://github.com/datamade/probablepeople, version: 0.5.6, lang: python, license: MIT, fit: {extras: 同时拆人名, coverage: 美国的公司名, released: "2024-10-29", commits: 0, license_use: project, deploy: Python 包与 CRF 模型, vulns: none}, why: 明显落后：只训练了美国的公司名，不给 ELF 代码；近一年没有提交}
+        - {name: tradename, project: https://github.com/RealAoss/tradename, version: 0.1.3, lang: python, license: MIT, roles: [blueprint], fit: {extras: 两个公司名是否同一家（字号、行业、语序、文字的比较）, coverage: 约 60 个法域的约 80 种组织形式（447 种写法，作者自己整理），含阿拉伯文与西里尔文, released: "2026-11-30", commits: 9, license_use: project, deploy: Python 包，纯 Python 无依赖, vulns: none}, cases: 11/14, note: 它的组织形式表（legal.py 的 _DATA）是 legalforms 数据包的底；用例按认不认得组织形式比, why: 用例 11/14：没有日文与韩文的组织形式；把 Industria de Diseño Textil 的 de 当作停用词去掉；要 Python 运行时}
+        - {name: corp-names, project: https://github.com/corp-o-rate/corp-names, version: 0.3.3, lang: python, license: MIT, fit: {extras: 人名的称谓、昵称, coverage: 200 多个法域的 1000 多种后缀, released: none, commits: none, license_use: none, deploy: Python 包, vulns: none}, why: 不能当数据来源：README 写明后缀表由 cleanco 与 GLEIF 的 ELF 代码表合成，维护者已定不用 ELF 代码表；只去掉后缀，不给组织形式的身份}
+        - {name: iso-20275, project: https://pypi.org/project/iso-20275/, version: 0.0.18, lang: python, license: MIT, fit: {extras: none, coverage: ELF 代码表的全部法域, released: "2023-10-22", commits: none, license_use: none, deploy: Python 包, vulns: none}, why: 不能当数据来源：它打包的是 GLEIF 的 ELF 代码表，维护者已定不用；2023 年后没有更新}
+        - {name: open-legal-forms, project: https://github.com/Reg-Data/open-legal-forms, version: none, lang: data, license: CC-BY-4.0, fit: {extras: 托管的匹配接口, coverage: ELF 代码表的全部法域, released: none, commits: 4, license_use: none, deploy: 数据文件，或别人托管的接口, vulns: none}, why: 不能当数据来源：README 写明是整理过的 GLEIF ELF 代码表，维护者已定不用；它的接口是别人托管的服务}
+        - {name: gocd, project: https://github.com/ProfoundNetworks/gocd, version: none, lang: go, license: MIT, fit: {extras: 写在名称开头的组织形式, coverage: 约 200 种英文、法文、德文等的组织形式（company_designator 数据集，取自维基百科 Types of business entity）, released: none, commits: 2, license_use: project, deploy: 进程内，纯 Go；带进 company_designator 的数据（CC BY-SA 3.0）, vulns: none}, why: 明显落后：只给组织形式的写法，不给国家与身份；数据集按 CC BY-SA 3.0 发布，相同方式共享的义务随数据走；没有中文与日韩的组织形式}
+    - part: 中文企业名称拆分
+      status: 已选定
+      country: CN
+      note: >-
+        parseCompanyNames 的中国名称：按企业名称登记管理规定实施办法拆出分支机构、地区（经 address Gear 的 parseAddresses 读成区划）、字号、行业、集团；
+        用例是 tests/cases/parseCompanyNames.json 里 CN 的 7 条
+      refs:
+        - {title: 企业名称登记管理规定实施办法（2023）第八条至第十三条、第十七条, url: https://www.sz.gov.cn/cn/xxgk/zfxxgj/zcfg/content/post_10828557.html}
+        - {title: address Gear 的 parseAddresses（行政区划）, url: https://github.com/ZhijieGears/address}
+      search:
+        standard: none
+        complete: [companynameparser]
+        used: [companynameparser]
+        best: {go: none, rust: none, c_cpp: none, python: [companynameparser], java: [HanLP], javascript: none}
+        new: none
+        sources: [pkg.go.dev, crates.io, PyPI, Maven Central, npm, GitHub, Gitee, kb知识库]
+      rewrite: {condition: flawed, why: 唯一的候选 companynameparser 用例 4/7、2022 年后没有更新，地区不给区划代码；自己写的按实施办法的结构与 address 的区划 7/7}
+      data: [legalforms]
+      candidates:
+        - {own: true, lang: go, cases: 7/7, chosen: true, note: 适配已定，不测：用例全过的只有自己写的, uses: [address v0.1.0（parseAddresses，经 needs）]}
+        - {name: companynameparser, project: https://github.com/shibing624/companynameparser, version: 0.1.8, lang: python, license: Apache-2.0, roles: [reference], fit: {extras: 括号与符号, coverage: CN, released: "2022-07-28", commits: 0, license_use: project, deploy: Python 包与 jieba 词典，要 Python 运行时, vulns: none}, cases: 4/7, note: 输出存在 tests/sources/companynameparser/cn.json，sources_test.go 逐条比, why: 用例 4/7：没认出“华为技术有限公司”的组织形式，把分行前的地区当作名称的地区，把“医药集团”当作后缀；不给区划代码；近一年没有提交}
+        - {name: HanLP, project: https://github.com/hankcs/HanLP, version: none, lang: java, license: Apache-2.0, fit: {extras: 分词、词性、命名实体等全套中文处理, coverage: 中文, released: none, commits: 12, license_use: project, deploy: JVM 或 Python 与模型, vulns: none}, why: 明显落后：只做机构名的命名实体识别（找出一段文字里的机构名），不把一个企业名称拆成地区、字号、行业与组织形式；为此带一整套 NLP 与模型不相称}
+        - {name: Company-Names-Corpus, project: https://github.com/wainshine/Company-Names-Corpus, version: none, lang: data, license: Apache-2.0, fit: {extras: 大量公司名、机构名与行业词, coverage: 中文, released: none, commits: 0, license_use: project, deploy: 数据文件, vulns: none}, why: 明显落后：是名称的语料，不是拆分的实现；它的行业词表可以将来用来补 industryWords（README 写明来源与许可后再看）}

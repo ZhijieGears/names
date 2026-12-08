@@ -2,8 +2,108 @@
 
 package gen
 
+import (
+	"context"
+)
+
 // Handler handles operations described by OpenAPI v3 specification.
 type Handler interface {
+	// ParseCompanyNames implements parseCompanyNames operation.
+	//
+	// The legal form is the longest run of whole words at the end of the name (or, when none is found
+	// there, at its start for the countries that also write the form first: JP, KR, ID, VN, TH, RU, UA,
+	// BY, KZ) that names or abbreviates a legal form of the legalforms data package: the table of legal
+	// forms of tradename (about 80 forms of some 60 countries, with a category each), and the forms
+	// compiled from the company laws of CN, ES, JP, KR, PT, BR, MX, AR, CL, CO and PE, each citing its
+	// article (有限责任公司 and 有限公司, 股份有限公司 and 股份公司 by the Company Law
+	// of China article 7; Sociedad Limitada, S.L.U. by the Ley de Sociedades de Capital articles 6 and 13;
+	// 株式会社, 合同会社 by the Companies Act of Japan article 6; 주식회사 by the Commercial
+	// Act of Korea article 19 ...). Where a country's law gives a spelling, it replaces tradename's forms
+	// of that country under that spelling. Text in Chinese, Japanese or Korean is matched at every
+	// character, a one-character abbreviation (株, 有) only in brackets ((株), ㈱). Case, accents,
+	// dots and spaces are ignored in Latin script (S.L., SL, S. L. and s.l. are one form); a comma or
+	// brackets before the form are dropped. When the request names a country, only that country's forms
+	// are listed, unless it has none for the text: then all are, the forms used in many countries (no
+	// country) last. A country without forms of its own in the package reads only the generic and other
+	// countries' forms (Ltd, Co, JSC ...). base_name is the name without its legal form, branch and the
+	// punctuation between.
+	//
+	// CN (the request's country, or no country, Han characters and a Chinese legal form or none): the
+	// structure of the Implementing Measures of the Provisions on the Administration of Enterprise Name
+	// Registration (2023) article 8, region, trade name, industry or business feature, legal form. A
+	// branch (分公司, 分厂, 分店 by article 13; 分行, 支行 of banks) is taken off the end
+	// first, with what stands between the enterprise's legal form and it
+	// (中国工商银行股份有限公司北京市分行: 北京市分行). The region is a division
+	// name in brackets after the trade name (字节跳动（北京）科技有限公司, article 9), or
+	// else the longest leading part of the name that the address Gear reads whole as divisions
+	// (parseAddresses, CN, on the date) and that leaves a trade name; a county-level division there must
+	// be written in full (广州白云山 is not 广州 白云区). 集团 or （集团） before the
+	// legal form is group (article 17). The industry is the longest run of industry words at the end of
+	// what is left, keeping a trade name of at least two characters (article 10); the rest is the trade
+	// name. Full-width letters, digits and brackets are read, and returned, as half-width.
+	//
+	// POST /companies/parse
+	ParseCompanyNames(ctx context.Context, req *CompanyRequest) (*ParseCompanyNamesOK, error)
+	// ParsePersonNames implements parsePersonNames operation.
+	//
+	// Each value is one person's name as written. The culture is the request's language (BCP 47; its
+	// primary subtag decides), else read from the script: Han characters alone zh, with kana ja, hangul
+	// ko, Cyrillic ru, Arabic ar, anything else Western (given names first, the family name last). Titles
+	// before the name (Dr., Mr, Sra., D.ª, Herr, M., 先生 after a Han name ...) and suffixes after it
+	// (Jr., III, PhD, comma-separated post-nominals) are taken off first. Whitespace is collapsed and
+	// Unicode NFC applied.
+	//
+	// Western: "Family, Given" (a comma) is read family first; so is a name whose family name is written
+	// in capitals (DUPONT Jean, Jean DUPONT). Otherwise the last word is the family name, together with
+	// the particles right before it (van, van der, von, de, de la, du, di, da, dos, ten, ter, zu, d',
+	// ...): family "van der Berg", particle "van der". The words before are the given names; the first is
+	// given, the others middle. es, pt: the family name is the last two surnames (a Spanish national has
+	// two by Ley 20/2011 article 49; in pt the second is the one used alone), each with its particles (de
+	// la Fuente); y between the two (Ortega y Gasset) joins them. With three words, two given names and
+	// one surname cannot be told from one given name and two surnames: the two surnames are taken and the
+	// problem ambiguous_split is given. ru, uk, be (or a Cyrillic name): a word ending as an East Slavic
+	// patronymic (-ович, -евич, -ич, -овна, -евна, -ична, -инична, and their
+	// Latin spellings) is the patronymic; with three words, the patronymic second means Given Patronymic
+	// Family, third means Family Given Patronymic. is: a last word ending in -son, -sson, -dóttir or -bur
+	// is a patronymic (or matronymic), and there is no family name; otherwise the last word is a family
+	// name. ar (or an Arabic-script name): a leading Abu, Abū, Umm, أبو, أم with the next word is
+	// the kunya; Abd, Abdul, Abdel, عبد with the next word is one given name; each ibn, bin, bint, ben,
+	// ابن, بن, بنت with the next name is part of the patronymic (nasab); the last word, with al-,
+	// el- or Al before it (al-Baghdadi, Al Saud, آل سعود), is the family name; other names between
+	// the given name and the family name are the father's and grandfather's names and go to the
+	// patronymic. vi: family first; the last word is the given name, the words between are the middle name
+	// (tên đệm). hu: family first; the first word is the family name. zh: family first. Words split by
+	// a space give the family name and the given name; otherwise the first two characters are the family
+	// name when they are a compound surname of the surnames data package (欧阳, 司马, 上官 ...) and
+	// a given name follows, else the first character. Four characters whose first two are each a surname
+	// are a double surname (双姓, GB/T 28039-2011 3.3), with the problem ambiguous_split. A family name
+	// given with a space that is not one compound surname but two surnames is a double surname too (刘杨
+	// 帆). Names whose parts are split by the middle dot (间隔号, GB/T 15834-2011 4.15: ·, and the
+	// look-alikes ・ • ‧ ．) are transliterated names, given name first and family name last
+	// (约翰·肯尼迪); with the language ug the second part is the father's name
+	// (阿依古丽·买买提: given 阿依古丽, patronymic 买买提). bo, mn, ii and other cultures
+	// without family names in Han script: all is the given name. ja: family first, split at a space;
+	// without a space the name cannot be split (problem no_split, the whole name in given). ko: family
+	// first; the first syllable is the family name, or the first two when they are a compound surname
+	// (남궁, 황보, 제갈, 선우, 독고, 사공, 서문, 동방, 어금, 망절, 소봉) and a given
+	// name follows; a space splits too.
+	//
+	// reading (when the request asks for it, through the lexical Gear): zh by GB/T 28039-2011 5.1: family
+	// and given name apart, capitalized, compound surnames joined, double surnames joined by a hyphen,
+	// given-name syllables joined (with ' before a, o, e). The family name takes its reading as a surname
+	// from the surnames data package (单 Shàn, 曾 Zēng, 解 Xiè, 区 Ōu, 尉迟 Yùchí), other
+	// characters the reading lexical's toPinyin gives in the given name. ko by the Revised Romanization of
+	// Korean (2000) chapter 3 article 4: family name first, given-name syllables joined, without the sound
+	// changes between them (한복남 Han Boknam). ja by modified Hepburn when the name is written in
+	// kana. A name in other characters (kanji, transliterated names with the middle dot) gets the problem
+	// no_reading.
+	//
+	// POST /persons/parse
+	ParsePersonNames(ctx context.Context, req *PersonRequest) (*ParsePersonNamesOK, error)
+	// NewError creates *ProblemStatusCode from error returned by handler.
+	//
+	// Used for common default response.
+	NewError(ctx context.Context, err error) *ProblemStatusCode
 }
 
 // Server implements http server based on OpenAPI v3 specification and

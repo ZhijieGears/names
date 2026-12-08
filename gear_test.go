@@ -24,16 +24,80 @@ import (
 	"github.com/ZhijieGears/gearkit/go/datapack"
 	"go.yaml.in/yaml/v4"
 
+	"github.com/ZhijieGears/address"
+	"github.com/ZhijieGears/identifier/v3"
+	"github.com/ZhijieGears/lexical"
+
 	"github.com/ZhijieGears/names/internal/casejson"
 )
 
-func dataDir(t *testing.T) string {
+// installedDirs are the data directories of this Gear and of the Gears of its needs chain (gear.yaml needs), as
+// setup installs them (.gears/data/<Gear>, launchpad docs/platform/gears.md section 3.3); one set for the whole
+// test run, which only reads them. Of lexical only the pinyin package is installed: names calls toPinyin and
+// romanize, and romanize reads no data.
+var installedDirs = sync.OnceValues(func() (map[string]string, error) {
+	root, err := os.MkdirTemp("", "names-data-")
+	if err != nil {
+		return nil, err
+	}
+	lexicalPinyin, err := onlyData(lexical.Manifest, "pinyin")
+	if err != nil {
+		return nil, err
+	}
+	dirs := map[string]string{}
+	for name, m := range map[string][]byte{"names": Manifest, "lexical": lexicalPinyin, "address": address.Manifest, "identifier": identifier.Manifest} {
+		dirs[name] = filepath.Join(root, name)
+		if err := os.Mkdir(dirs[name], 0o700); err != nil {
+			return nil, err
+		}
+		if err := datapack.Install(dirs[name], m); err != nil {
+			return nil, err
+		}
+	}
+	return dirs, nil
+})
+
+// onlyData is a manifest with only the named data packages (launchpad docs/platform/gears.md section 3.3).
+func onlyData(manifest []byte, names ...string) ([]byte, error) {
+	var m map[string]any
+	if err := yaml.Unmarshal(manifest, &m); err != nil {
+		return nil, err
+	}
+	data, _ := m["data"].([]any)
+	m["data"] = slices.DeleteFunc(data, func(d any) bool {
+		e, _ := d.(map[string]any)
+		name, _ := e["name"].(string)
+		return !slices.Contains(names, name)
+	})
+	return yaml.Marshal(m)
+}
+
+func TestMain(m *testing.M) {
+	code := m.Run()
+	if dirs, err := installedDirs(); err == nil {
+		_ = os.RemoveAll(filepath.Dir(dirs["names"]))
+	}
+	os.Exit(code)
+}
+
+// installed gives this Gear's data directory and c with the needs chain's directories.
+// (launchpad docs/platform/gears.md section 3.3).
+func installed(t *testing.T, c gearkit.Config) (string, gearkit.Config) {
 	t.Helper()
-	dir := t.TempDir()
-	if err := datapack.Install(dir, Manifest); err != nil {
+	dirs, err := installedDirs()
+	if err != nil {
 		t.Fatal(err)
 	}
-	return dir
+	return dirs["names"], withNeeds(c, dirs["lexical"], dirs["address"], dirs["identifier"])
+}
+
+func withNeeds(c gearkit.Config, lexicalDir, addressDir, identifierDir string) gearkit.Config {
+	c.Needs = map[string]gearkit.Needed{
+		"lexical":    {Data: lexicalDir},
+		"address":    {Data: addressDir},
+		"identifier": {Data: identifierDir},
+	}
+	return c
 }
 
 func serverWith(t *testing.T, dir string, c gearkit.Config) *httptest.Server {
@@ -69,7 +133,10 @@ func paths(t *testing.T) map[string]string {
 var batch = map[string]struct {
 	field string
 	item  []string
-}{}
+}{
+	"parsePersonNames":  {"values", []string{"value"}},
+	"parseCompanyNames": {"values", []string{"value"}},
+}
 
 func item(c map[string]any, keys []string) any {
 	if len(keys) == 1 && !strings.Contains(keys[0], ":") {
@@ -158,14 +225,8 @@ func TestManifestListsEveryOperation(t *testing.T) {
 }
 
 func TestServes(t *testing.T) {
-	dir := dataDir(t)
-	if len(paths(t)) == 0 {
-		if _, err := Open(dir, gearkit.Config{}); err == nil {
-			t.Fatal("the Gear starts without any operation in its contract")
-		}
-		return
-	}
-	s := serverWith(t, dir, gearkit.Config{})
+	dir, c := installed(t, gearkit.Config{})
+	s := serverWith(t, dir, c)
 	resp, err := http.Get(s.URL + "/manifest")
 	if err != nil {
 		t.Fatal(err)
@@ -196,7 +257,8 @@ func TestCasesOverHTTP(t *testing.T) {
 	if len(files) == 0 {
 		return
 	}
-	s := serverWith(t, dataDir(t), gearkit.Config{})
+	dir, c := installed(t, gearkit.Config{})
+	s := serverWith(t, dir, c)
 	for _, path := range files {
 		for _, p := range caseProblems(s, paths, readCases(t, path), limits(t, paths)) {
 			t.Error(p)
@@ -206,14 +268,18 @@ func TestCasesOverHTTP(t *testing.T) {
 
 // unitCase names, for every load unit New registers, one case that uses it: the file in tests/cases and the case's
 // note (launchpad docs/platform/performance.md section 2: one case per unit).
-var unitCase = map[string]struct{ file, note string }{}
+var unitCase = map[string]struct{ file, note string }{
+	"surnames":   {"parsePersonNames.json", "zh polyphonic surname 曾 read zēng"},
+	"lexical":    {"parsePersonNames.json", "zh polyphonic surname 曾 read zēng"},
+	"legalforms": {"parseCompanyNames.json", "ES S.A. after a comma"},
+	"address":    {"parseCompanyNames.json", "CN region, trade name, industry, legal form"},
+}
 
 // In the lazy mode each unit loads on its first use, and several requests using it first at once are safe
 // (launchpad docs/platform/performance.md section 2); gearcheck -race runs this under the race detector in CI.
 func TestLazyUnitsLoadOnFirstUse(t *testing.T) {
 	paths, _ := caseFiles(t)
-	dir := dataDir(t)
-	lazy := gearkit.LoadModes()["lazy"]
+	dir, lazy := installed(t, gearkit.LoadModes()["lazy"])
 	_, units, err := New(dir, lazy)
 	if len(paths) == 0 {
 		return
@@ -433,10 +499,50 @@ func maxItems(t *testing.T, path, field string) int {
 var rejected = []struct {
 	name, path string
 	body       any
-}{}
+}{
+	{"empty batch of persons", "/persons/parse", map[string]any{"values": []string{}}},
+	{"too many persons", "/persons/parse", map[string]any{"values": make([]string, 1001)}},
+	{"person name too long", "/persons/parse", map[string]any{"values": []string{strings.Repeat("a", 301)}}},
+	{"language too short", "/persons/parse", map[string]any{"language": "e", "values": []string{"Ana"}}},
+	{"empty batch of companies", "/companies/parse", map[string]any{"values": []string{}}},
+	{"company name too long", "/companies/parse", map[string]any{"values": []string{strings.Repeat("a", 501)}}},
+	{"lower-case country", "/companies/parse", map[string]any{"country": "es", "values": []string{"Telefónica, S.A."}}},
+	{"date not a date", "/companies/parse", map[string]any{"date": "2026-13-01", "values": []string{"Telefónica, S.A."}}},
+}
+
+// Without its data packages each operation answers gear.data_missing; readings and regions need the Gears of
+// gear.yaml needs, whose data is missing here too (launchpad docs/platform/gears.md section 3.3).
+func TestDataMissing(t *testing.T) {
+	empty := serverWith(t, t.TempDir(), withNeeds(gearkit.Config{}, t.TempDir(), t.TempDir(), t.TempDir()))
+	for path, body := range map[string]any{
+		"/persons/parse":   map[string]any{"values": []string{"王芳"}},
+		"/companies/parse": map[string]any{"values": []string{"Telefónica, S.A."}},
+	} {
+		code, _, b, err := post(empty.URL+path, body)
+		var p map[string]any
+		_ = json.Unmarshal(b, &p)
+		if err != nil || code != http.StatusServiceUnavailable || p["code"] != gearkit.CodeDataMissing {
+			t.Errorf("%s without data: %d %s %v", path, code, b, err)
+		}
+	}
+	dirs, err := installedDirs()
+	if err != nil {
+		t.Fatal(err)
+	}
+	noLexical := serverWith(t, dirs["names"], withNeeds(gearkit.Config{}, t.TempDir(), dirs["address"], dirs["identifier"]))
+	code, _, b, err := post(noLexical.URL+"/persons/parse", map[string]any{"reading": true, "values": []string{"王芳"}})
+	var p map[string]any
+	_ = json.Unmarshal(b, &p)
+	if err != nil || code != http.StatusServiceUnavailable || p["code"] != gearkit.CodeDataMissing {
+		t.Errorf("reading without lexical's pinyin: %d %s %v", code, b, err)
+	}
+}
 
 func TestRejectedRequests(t *testing.T) {
-	server := sync.OnceValue(func() *httptest.Server { return serverWith(t, dataDir(t), gearkit.Config{}) })
+	server := sync.OnceValue(func() *httptest.Server {
+		dir, c := installed(t, gearkit.Config{})
+		return serverWith(t, dir, c)
+	})
 	for _, c := range rejected {
 		code, ct, body, err := post(server().URL+c.path, c.body)
 		var p map[string]any

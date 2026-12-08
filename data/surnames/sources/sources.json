@@ -1,0 +1,14 @@
+[
+ {
+  "file": "chinese-surnames.json",
+  "url": "https://raw.githubusercontent.com/liziqing/chinese-surnames-dataset/77a880c488fb334e5b8d77306d0112a8c57eba87/surnames.json",
+  "retrieved": "2026-12-08",
+  "sha256": "156ae916f5d516fc34fe2859f034b7d8ae229002debf2aa2e510c3c2f8b90dd8"
+ },
+ {
+  "file": "pinyin-pro-surname.txt",
+  "url": "https://raw.githubusercontent.com/zh-lx/pinyin-pro/3.29.5/packages/pinyin-pro/lib/data/surname.ts",
+  "retrieved": "2026-12-08",
+  "sha256": "daff420d81a35e8abcc5b5295d265142a3c4380e89ccef843669a397669b7733"
+ }
+]

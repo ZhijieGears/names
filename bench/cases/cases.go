@@ -14,7 +14,17 @@ type Source struct {
 	Generate func() []map[string]any
 }
 
-var Sources = map[string]Source{}
+var Sources = map[string]Source{
+	"人名拆分":     {File: "parsePersonNames.json", Select: func(c map[string]any) bool { return param(c, "reading") != true }},
+	"人名读音":     {File: "parsePersonNames.json", Select: func(c map[string]any) bool { return param(c, "reading") == true }},
+	"组织形式":     {File: "parseCompanyNames.json", Select: func(c map[string]any) bool { return param(c, "country") != "CN" }},
+	"中文企业名称拆分": {File: "parseCompanyNames.json", Select: func(c map[string]any) bool { return param(c, "country") == "CN" }},
+}
+
+func param(c map[string]any, key string) any {
+	p, _ := c["params"].(map[string]any)
+	return p[key]
+}
 
 func Of(part string) (Source, error) {
 	s, ok := Sources[part]

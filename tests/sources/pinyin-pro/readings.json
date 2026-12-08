@@ -1,0 +1,209 @@
+{
+ "reference": {
+  "name": "pinyin-pro",
+  "version": "3.29.5",
+  "runtime": "Node.js 24.21.0",
+  "settings": "pinyin(value without spaces, {surname: 'head', type: 'array'}), toneType none when the case asks for no tones"
+ },
+ "vectors": [
+  {
+   "value": "王芳",
+   "params": {
+    "reading": true
+   },
+   "syllables": [
+    "wáng",
+    "fāng"
+   ]
+  },
+  {
+   "value": "杨为民",
+   "params": {
+    "reading": true
+   },
+   "syllables": [
+    "yáng",
+    "wèi",
+    "mín"
+   ]
+  },
+  {
+   "value": "罗常培",
+   "params": {
+    "reading": true
+   },
+   "syllables": [
+    "luó",
+    "cháng",
+    "péi"
+   ]
+  },
+  {
+   "value": "欧阳文",
+   "params": {
+    "reading": true
+   },
+   "syllables": [
+    "ōu",
+    "yáng",
+    "wén"
+   ]
+  },
+  {
+   "value": "吕略",
+   "params": {
+    "reading": true
+   },
+   "syllables": [
+    "lǚ",
+    "lüè"
+   ]
+  },
+  {
+   "value": "赵平安",
+   "params": {
+    "reading": true
+   },
+   "syllables": [
+    "zhào",
+    "píng",
+    "ān"
+   ]
+  },
+  {
+   "value": "刘杨 帆",
+   "params": {
+    "reading": true
+   },
+   "syllables": [
+    "liú",
+    "yáng",
+    "fān"
+   ]
+  },
+  {
+   "value": "郑李淑芳",
+   "params": {
+    "reading": true
+   },
+   "syllables": [
+    "zhèng",
+    "lǐ",
+    "shū",
+    "fāng"
+   ]
+  },
+  {
+   "value": "项司徒 文良",
+   "params": {
+    "reading": true
+   },
+   "syllables": [
+    "xiàng",
+    "sī",
+    "tú",
+    "wén",
+    "liáng"
+   ]
+  },
+  {
+   "value": "东方岳 峰",
+   "params": {
+    "reading": true
+   },
+   "syllables": [
+    "dōng",
+    "fāng",
+    "yuè",
+    "fēng"
+   ]
+  },
+  {
+   "value": "岳飞",
+   "params": {
+    "reading": true
+   },
+   "syllables": [
+    "yuè",
+    "fēi"
+   ]
+  },
+  {
+   "value": "上官晓月",
+   "params": {
+    "reading": true,
+    "tones": false
+   },
+   "syllables": [
+    "shang",
+    "guan",
+    "xiao",
+    "yue"
+   ]
+  },
+  {
+   "value": "曾国藩",
+   "params": {
+    "reading": true
+   },
+   "syllables": [
+    "zēng",
+    "guó",
+    "fān"
+   ]
+  },
+  {
+   "value": "解缙",
+   "params": {
+    "reading": true
+   },
+   "syllables": [
+    "xiè",
+    "jìn"
+   ]
+  },
+  {
+   "value": "单田芳",
+   "params": {
+    "reading": true
+   },
+   "syllables": [
+    "shàn",
+    "tián",
+    "fāng"
+   ]
+  },
+  {
+   "value": "仇英",
+   "params": {
+    "reading": true
+   },
+   "syllables": [
+    "qiú",
+    "yīng"
+   ]
+  },
+  {
+   "value": "翟志刚",
+   "params": {
+    "reading": true
+   },
+   "syllables": [
+    "zhái",
+    "zhì",
+    "gāng"
+   ]
+  },
+  {
+   "value": "诸葛亮",
+   "params": {
+    "reading": true
+   },
+   "syllables": [
+    "zhū",
+    "gě",
+    "liàng"
+   ]
+  }
+ ]
+}

@@ -4,7 +4,145 @@ info:
   version: 0.1.0
   license:
     name: Apache-2.0
-paths: {}
+paths:
+  /persons/parse:
+    post:
+      operationId: parsePersonNames
+      summary: Split personal names into their parts by the naming custom of their culture, and read them in Latin letters
+      description: |
+        Each value is one person's name as written. The culture is the request's language (BCP 47; its primary
+        subtag decides), else read from the script: Han characters alone zh, with kana ja, hangul ko, Cyrillic ru,
+        Arabic ar, anything else Western (given names first, the family name last). Titles before the name (Dr.,
+        Mr, Sra., D.ª, Herr, M., 先生 after a Han name ...) and suffixes after it (Jr., III, PhD, comma-separated
+        post-nominals) are taken off first. Whitespace is collapsed and Unicode NFC applied.
+
+        Western: "Family, Given" (a comma) is read family first; so is a name whose family name is written in
+        capitals (DUPONT Jean, Jean DUPONT). Otherwise the last word is the family name, together with the particles
+        right before it (van, van der, von, de, de la, du, di, da, dos, ten, ter, zu, d', ...): family "van der Berg",
+        particle "van der". The words before are the given names; the first is given, the others middle.
+        es, pt: the family name is the last two surnames (a Spanish national has two by Ley 20/2011 article 49; in
+        pt the second is the one used alone), each with its particles (de la Fuente); y between the two (Ortega y
+        Gasset) joins them. With three words, two given names and one surname cannot be told from one given name and
+        two surnames: the two surnames are taken and the problem ambiguous_split is given.
+        ru, uk, be (or a Cyrillic name): a word ending as an East Slavic patronymic (-ович, -евич, -ич, -овна,
+        -евна, -ична, -инична, and their Latin spellings) is the patronymic; with three words, the patronymic second
+        means Given Patronymic Family, third means Family Given Patronymic.
+        is: a last word ending in -son, -sson, -dóttir or -bur is a patronymic (or matronymic), and there is no family
+        name; otherwise the last word is a family name.
+        ar (or an Arabic-script name): a leading Abu, Abū, Umm, أبو, أم with the next word is the kunya; Abd, Abdul,
+        Abdel, عبد with the next word is one given name; each ibn, bin, bint, ben, ابن, بن, بنت with the next name is
+        part of the patronymic (nasab); the last word, with al-, el- or Al before it (al-Baghdadi, Al Saud, آل سعود),
+        is the family name; other names between the given name and the family name are the father's and
+        grandfather's names and go to the patronymic.
+        vi: family first; the last word is the given name, the words between are the middle name (tên đệm).
+        hu: family first; the first word is the family name.
+        zh: family first. Words split by a space give the family name and the given name; otherwise the first two
+        characters are the family name when they are a compound surname of the surnames data package (欧阳, 司马,
+        上官 ...) and a given name follows, else the first character. Four characters whose first two are each a
+        surname are a double surname (双姓, GB/T 28039-2011 3.3), with the problem ambiguous_split. A family name
+        given with a space that is not one compound surname but two surnames is a double surname too (刘杨 帆).
+        Names whose parts are split by the middle dot (间隔号, GB/T 15834-2011 4.15: ·, and the look-alikes ・ • ‧
+        ．) are transliterated names, given name first and family name last (约翰·肯尼迪); with the language ug the
+        second part is the father's name (阿依古丽·买买提: given 阿依古丽, patronymic 买买提). bo, mn, ii and other
+        cultures without family names in Han script: all is the given name.
+        ja: family first, split at a space; without a space the name cannot be split (problem no_split, the whole
+        name in given).
+        ko: family first; the first syllable is the family name, or the first two when they are a compound surname
+        (남궁, 황보, 제갈, 선우, 독고, 사공, 서문, 동방, 어금, 망절, 소봉) and a given name follows; a space splits
+        too.
+
+        reading (when the request asks for it, through the lexical Gear): zh by GB/T 28039-2011 5.1: family and
+        given name apart, capitalized, compound surnames joined, double surnames joined by a hyphen, given-name
+        syllables joined (with ' before a, o, e). The family name takes its reading as a surname from the surnames
+        data package (单 Shàn, 曾 Zēng, 解 Xiè, 区 Ōu, 尉迟 Yùchí), other characters the reading lexical's toPinyin
+        gives in the given name. ko by the Revised Romanization of Korean (2000) chapter 3 article 4: family name
+        first, given-name syllables joined, without the sound changes between them (한복남 Han Boknam). ja by modified
+        Hepburn when the name is written in kana. A name in other characters (kanji, transliterated names with the
+        middle dot) gets the problem no_reading.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/PersonRequest'}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [surnames_version, stale, results]
+                properties:
+                  surnames_version:
+                    type: string
+                    description: Version of the surnames data package that answered, for example 2026.12.08
+                  stale:
+                    type: boolean
+                    description: >-
+                      Whether the surnames package may lag behind its source; always false, since its source publishes
+                      on no schedule.
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/PersonName'}
+        default: {$ref: '#/components/responses/Problem'}
+  /companies/parse:
+    post:
+      operationId: parseCompanyNames
+      summary: Find the legal form of company names, and split Chinese company names into region, trade name and industry
+      description: |
+        The legal form is the longest run of whole words at the end of the name (or, when none is found there, at its
+        start for the countries that also write the form first: JP, KR, ID, VN, TH, RU, UA, BY, KZ) that names or
+        abbreviates a legal form of the legalforms data package: the table of legal forms of tradename (about 80
+        forms of some 60 countries, with a category each), and the forms compiled from the company laws of CN, ES,
+        JP, KR, PT, BR, MX, AR, CL, CO and PE, each citing its article (有限责任公司 and 有限公司, 股份有限公司 and
+        股份公司 by the Company Law of China article 7; Sociedad Limitada, S.L.U. by the Ley de Sociedades de Capital
+        articles 6 and 13; 株式会社, 合同会社 by the Companies Act of Japan article 6; 주식회사 by the Commercial Act of
+        Korea article 19 ...). Where a country's law gives a spelling, it replaces tradename's forms of that country
+        under that spelling. Text in Chinese, Japanese or Korean is matched at every character, a one-character
+        abbreviation (株, 有) only in brackets ((株), ㈱). Case, accents, dots and spaces are ignored in Latin script
+        (S.L., SL, S. L. and s.l. are one form); a comma or brackets before the form are dropped. When the request
+        names a country, only that country's forms are listed, unless it has none for the text: then all are, the
+        forms used in many countries (no country) last. A country without forms of its own in the package reads only
+        the generic and other countries' forms (Ltd, Co, JSC ...).
+        base_name is the name without its legal form, branch and the punctuation between.
+
+        CN (the request's country, or no country, Han characters and a Chinese legal form or none): the structure of
+        the Implementing Measures of the Provisions on the Administration of Enterprise Name Registration (2023)
+        article 8, region, trade name, industry or business feature, legal form. A branch (分公司, 分厂, 分店 by
+        article 13; 分行, 支行 of banks) is taken off the end first, with what stands between the enterprise's legal
+        form and it (中国工商银行股份有限公司北京市分行: 北京市分行). The region is a division name in brackets after
+        the trade name (字节跳动（北京）科技有限公司, article 9), or else the longest leading part of the name that the
+        address Gear reads whole as divisions (parseAddresses, CN, on the date) and that leaves a trade name; a
+        county-level division there must be written in full (广州白云山 is not 广州 白云区). 集团 or （集团） before
+        the legal form is group (article 17). The industry is the longest run of industry words at the end of what
+        is left, keeping a trade name of at least two characters (article 10); the rest is the trade name.
+        Full-width letters, digits and brackets are read, and returned, as half-width.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/CompanyRequest'}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [legalforms_version, stale, results]
+                properties:
+                  legalforms_version:
+                    type: string
+                    description: Version of the legalforms data package that answered, for example 2026.12.08
+                  stale:
+                    type: boolean
+                    description: >-
+                      Whether the legalforms package may lag behind its sources; always false, since they publish on
+                      no schedule.
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/CompanyName'}
+        default: {$ref: '#/components/responses/Problem'}
 components:
   responses:
     Problem:
@@ -26,3 +164,199 @@ components:
           type: boolean
           description: True when the same request may succeed later (unavailable, timed out); false when it never will
         detail: {type: string}
+    PersonRequest:
+      type: object
+      required: [values]
+      properties:
+        values:
+          type: array
+          minItems: 1
+          maxItems: 1000
+          items: {type: string, maxLength: 300}
+        language:
+          type: string
+          minLength: 2
+          maxLength: 35
+          description: >-
+            BCP 47 tag of the naming culture (es, pt-BR, zh, ug, ru, is, ar, vi, hu, ko, ja, nl, de ...); its primary
+            subtag decides. Left out, the script of each name decides (see the operation).
+        reading:
+          type: boolean
+          default: false
+          description: Give the names in Latin letters (reading); needs the lexical Gear
+        tones:
+          type: boolean
+          default: true
+          description: >-
+            With reading, whether pinyin carries tone marks; without them, as GB/T 28039-2011 5.1.5 and 5.1.6 allow
+            (Ouyang Wen).
+    PersonName:
+      type: object
+      required: [language, order, given, family, surnames, problems]
+      properties:
+        language:
+          type: string
+          description: >-
+            The naming culture the name was read by: the request's primary language subtag, or the one the script
+            gave; und for the Western default
+        order:
+          type: string
+          enum: [given_first, family_first]
+          description: The order the name is written in
+        titles:
+          type: array
+          description: Titles and honorifics taken off, as written (Dr., Sra., 先生)
+          items: {type: string}
+        given:
+          type: string
+          description: >-
+            The given name as written; Western the first given name, others all of them (María José, 小明);
+            empty when there is none
+        middle:
+          type: string
+          description: Western the other given names (Ronald Reuel); vi the middle name (Văn)
+        family:
+          type: string
+          description: >-
+            The family name as written, with its particles (van der Berg, García López, Ortega y Gasset, 欧阳, 郑李);
+            empty when the culture has none (Icelandic patronymics, a name that could not be split)
+        surnames:
+          type: array
+          description: >-
+            The surnames that make up the family name, in order (García, López; 郑, 李): two for es and pt and Chinese
+            double surnames, else one; empty when family is empty
+          items: {type: string}
+        particle:
+          type: string
+          description: The particles the family name starts with (van der, von, de la), which some sort orders leave out
+        patronymic:
+          type: string
+          description: >-
+            The father's name as part of the name: East Slavic patronymic (Sergeyevich), Icelandic patronymic or
+            matronymic (Sigurðardóttir), Arabic nasab (ibn Ali ibn Hasan), Uyghur father's name (买买提)
+        kunya:
+          type: string
+          description: 'ar: the kunya (Abu Bakr, Umm Kulthum)'
+        suffixes:
+          type: array
+          description: Suffixes taken off, as written (Jr., III, PhD)
+          items: {type: string}
+        reading: {$ref: '#/components/schemas/Reading'}
+        problems:
+          type: array
+          items: {$ref: '#/components/schemas/PersonProblem'}
+    Reading:
+      type: object
+      required: [text]
+      description: The name in Latin letters, family name first (GB/T 28039-2011, Revised Romanization of Korean)
+      properties:
+        text: {type: string, description: 'The whole name: Ōuyáng Wén, Zhèng-Lǐ Shūfāng, Han Boknam'}
+        family: {type: string, description: Ōuyáng}
+        given: {type: string, description: Wén}
+    PersonProblem:
+      type: string
+      description: |
+        What could not be settled; an unknown value means a kind of problem added later, to be shown or logged as is.
+        empty: the value has no name in it.
+        ambiguous_split: the split is the culture's usual one, but another split reads the name as well (es three
+        words; zh four characters as a double surname).
+        no_split: family and given name cannot be told apart (ja without a space); the name is in given.
+        no_reading: reading was asked for, and the name is in characters that are not read (kanji, transliterated
+        names with the middle dot).
+      x-extensible-enum: [empty, ambiguous_split, no_split, no_reading]
+    CompanyRequest:
+      type: object
+      required: [values]
+      properties:
+        values:
+          type: array
+          minItems: 1
+          maxItems: 1000
+          items: {type: string, maxLength: 500}
+        country:
+          type: string
+          pattern: '^[A-Z]{2}$'
+          description: ISO 3166-1 alpha-2 code of the country the companies are registered in, when known
+        date:
+          type: string
+          format: date
+          description: 'CN: the date the divisions of the region are read at; today (UTC) when left out'
+    CompanyName:
+      type: object
+      required: [base_name, problems]
+      properties:
+        base_name:
+          type: string
+          description: The name without its legal form and branch (字节跳动科技, Telefónica)
+        legal_form: {$ref: '#/components/schemas/LegalForm'}
+        branch:
+          type: string
+          description: 'CN: the branch as written (北京分公司, 北京市分行)'
+        region:
+          type: object
+          required: [text, divisions]
+          description: 'CN: the region in the name'
+          properties:
+            text: {type: string, description: As written (北京, 上海浦东)}
+            divisions:
+              type: array
+              description: The divisions the address Gear read in it, from the top
+              items:
+                type: object
+                required: [name, level]
+                properties:
+                  code: {type: string, description: National code (GB/T 2260)}
+                  name: {type: string, description: Official name on the date}
+                  level: {type: string, description: province, prefecture or county}
+        trade_name:
+          type: string
+          description: 'CN: the trade name (字号)'
+        industry:
+          type: string
+          description: 'CN: the industry or business feature (科技, 网络技术)'
+        group:
+          type: string
+          description: 'CN: 集团 when the name has it before the legal form'
+        problems:
+          type: array
+          items: {$ref: '#/components/schemas/CompanyProblem'}
+    LegalForm:
+      type: object
+      required: [text, position, forms]
+      properties:
+        text: {type: string, description: The legal form as written (S.L., GmbH, 有限公司)}
+        position:
+          type: string
+          enum: [prefix, suffix]
+        forms:
+          type: array
+          description: >-
+            The legal forms the text names or abbreviates: the request's country's when it has any, else all, by
+            country, the forms used in many countries last
+          items: {$ref: '#/components/schemas/FormMatch'}
+    FormMatch:
+      type: object
+      required: [category, abbreviation]
+      properties:
+        category: {$ref: '#/components/schemas/FormCategory'}
+        country:
+          type: string
+          description: ISO 3166-1 alpha-2 of the country the form belongs to; left out for a form used in many countries (Ltd, Co)
+        abbreviation: {type: string, description: 'The usual abbreviation of the form (SL, GmbH, 有限公司)'}
+        name: {type: string, description: 'The form''s name in the local language, where the package has it (Sociedad de Responsabilidad Limitada)'}
+    FormCategory:
+      type: string
+      description: |
+        The kind of legal form, as tradename groups them; an unknown value means a category added later, to be shown
+        or logged as is. company: a word such as Co or Company that says nothing of the liability.
+      x-extensible-enum: [limited_liability, joint_stock, public_joint_stock, private_joint_stock, corporation,
+        general_partnership, limited_partnership, limited_liability_partnership, single_owner, sole_proprietorship,
+        free_zone, cooperative, company]
+    CompanyProblem:
+      type: string
+      description: |
+        What could not be read; an unknown value means a kind of problem added later, to be shown or logged as is.
+        empty: the value has no name in it.
+        no_legal_form: no legal form was found.
+        no_trade_name: CN: no trade name of at least two characters is left.
+      x-extensible-enum: [empty, no_legal_form, no_trade_name]

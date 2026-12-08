@@ -3,7 +3,9 @@ category: D1
 language: go
 license: Apache-2.0
 contract: contract/openapi.yaml
-operations: {}
+operations:
+  parsePersonNames: {call: request}
+  parseCompanyNames: {call: request}
 config:
   type: object
   additionalProperties: false
@@ -11,19 +13,43 @@ config:
     lazy:
       type: array
       items: {type: string}
-      description: Load units loaded on first use instead of at start-up, as path.Match patterns (gearkit's serve --config FILE).
+      description: >-
+        Load units loaded on first use instead of at start-up, as path.Match patterns (gearkit's serve --config FILE):
+        surnames and legalforms (each data package), lexical (the lexical Gear that reads names in Latin letters)
+        and address (the address Gear that reads the region of Chinese company names); which of their own units
+        load lazily is their configs' lazy, under needs.<Gear>.
     needs:
       type: object
       additionalProperties: false
-      properties: {}
+      properties:
+        lexical: {type: object, description: The config of the lexical Gear, in the shape of its gear.yaml config}
+        address: {type: object, description: The config of the address Gear, in the shape of its gear.yaml config}
       description: >-
         The configs of the Gears of the needs chain (gear.yaml needs, and theirs), one property per Gear name in the
         shape of that Gear's gear.yaml config; their data and model directories are not here but where setup installs
         them (gearkit Config.Need).
 health: /healthz
 models: []
-data: []
+data:
+  - name: surnames
+    format: 1
+    version: "2026.12.08"
+    release: https://github.com/ZhijieGears/names/releases/download/data/surnames/2026.12.08/surnames.gpk
+    size: 55048
+    sha256: dbd9071734debab257efa97ec8026b6129767d5deef9e5fa7154daf435799bef
+    license: MIT AND CC-BY-4.0
+    attribution: "Surname readings of pinyin-pro (https://github.com/zh-lx/pinyin-pro), MIT License, Copyright (c) 2022-present zh-lx; Chinese Surnames Dataset, maintained by liziqing and contributors (https://github.com/liziqing/chinese-surnames-dataset), licensed under CC BY 4.0; surnames and readings only, joined with pinyin-pro's"
+  - name: legalforms
+    format: 1
+    version: "2026.12.08"
+    release: https://github.com/ZhijieGears/names/releases/download/data/legalforms/2026.12.08/legalforms.gpk
+    size: 31186
+    sha256: a8e1f6ef3c98bd00b2a3189452eb0446f488595a08992b7e7bf86120b5becab8
+    license: MIT
+    attribution: "Legal forms of tradename (https://github.com/RealAoss/tradename), MIT License, Copyright (c) 2026 tradename contributors; with forms from the company laws of CN, ES, JP, KR, PT, BR, MX, AR, CL, CO and PE"
 provided: []
 services: []
-needs: []
+needs:
+  - {gear: lexical, major: 0}
+  - {gear: address, major: 0}
 build_tags: []

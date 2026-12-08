@@ -1,0 +1,87 @@
+{
+ "reference": {
+  "name": "companynameparser",
+  "version": "0.1.8",
+  "runtime": "CPython 3.15.0",
+  "settings": "parse(value) with its defaults; place, brand, trade and suffix kept"
+ },
+ "vectors": [
+  {
+   "value": "北京字节跳动科技有限公司",
+   "params": {
+    "country": "CN",
+    "date": "2026-12-01"
+   },
+   "place": "北京",
+   "brand": "字节跳动",
+   "trade": "科技",
+   "suffix": "有限公司"
+  },
+  {
+   "value": "深圳市腾讯计算机系统有限公司",
+   "params": {
+    "country": "CN",
+    "date": "2026-12-01"
+   },
+   "place": "深圳市",
+   "brand": "腾讯",
+   "trade": "计算机系统",
+   "suffix": "有限公司"
+  },
+  {
+   "value": "华为技术有限公司",
+   "params": {
+    "country": "CN",
+    "date": "2026-12-01"
+   },
+   "place": "",
+   "brand": "华为技术有限公司",
+   "trade": "",
+   "suffix": ""
+  },
+  {
+   "value": "小米科技有限责任公司",
+   "params": {
+    "country": "CN",
+    "date": "2026-12-01"
+   },
+   "place": "",
+   "brand": "小米",
+   "trade": "科技",
+   "suffix": "有限责任公司"
+  },
+  {
+   "value": "字节跳动（北京）科技有限公司",
+   "params": {
+    "country": "CN",
+    "date": "2026-12-01"
+   },
+   "place": "北京",
+   "brand": "字节跳动",
+   "trade": "科技",
+   "suffix": "有限公司"
+  },
+  {
+   "value": "中国工商银行股份有限公司北京市分行",
+   "params": {
+    "country": "CN",
+    "date": "2026-12-01"
+   },
+   "place": "北京市",
+   "brand": "中国工商银行",
+   "trade": "",
+   "suffix": "股份有限公司,分行"
+  },
+  {
+   "value": "广州白云山医药集团股份有限公司",
+   "params": {
+    "country": "CN",
+    "date": "2026-12-01"
+   },
+   "place": "广州",
+   "brand": "白云山",
+   "trade": "",
+   "suffix": "医药集团股份有限公司"
+  }
+ ]
+}

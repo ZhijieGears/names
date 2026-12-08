@@ -1,0 +1,528 @@
+{
+ "operation": "parseCompanyNames",
+ "cases": [
+  {
+   "note": "ES S.A. after a comma",
+   "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2010-10544",
+   "params": {
+    "country": "ES"
+   },
+   "value": "Telefónica, S.A.",
+   "base_name": "Telefónica",
+   "legal_form": {
+    "text": "S.A.",
+    "position": "suffix",
+    "forms": [
+     {
+      "category": "joint_stock",
+      "country": "ES",
+      "abbreviation": "SA",
+      "name": "Sociedad Anónima"
+     }
+    ]
+   },
+   "problems": []
+  },
+  {
+   "note": "ES SA without dots",
+   "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2010-10544",
+   "params": {
+    "country": "ES"
+   },
+   "value": "Industria de Diseño Textil SA",
+   "base_name": "Industria de Diseño Textil",
+   "legal_form": {
+    "text": "SA",
+    "position": "suffix",
+    "forms": [
+     {
+      "category": "joint_stock",
+      "country": "ES",
+      "abbreviation": "SA",
+      "name": "Sociedad Anónima"
+     }
+    ]
+   },
+   "problems": []
+  },
+  {
+   "note": "ES sociedad limitada unipersonal",
+   "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2010-10544",
+   "params": {
+    "country": "ES"
+   },
+   "value": "Construcciones García S.L.U.",
+   "base_name": "Construcciones García",
+   "legal_form": {
+    "text": "S.L.U.",
+    "position": "suffix",
+    "forms": [
+     {
+      "category": "single_owner",
+      "country": "ES",
+      "abbreviation": "SLU",
+      "name": "Sociedad Limitada Unipersonal"
+     }
+    ]
+   },
+   "problems": []
+  },
+  {
+   "note": "ES long form Sociedad Limitada (Ley de Sociedades de Capital article 6)",
+   "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2010-10544",
+   "params": {
+    "country": "ES"
+   },
+   "value": "Bodegas Torres, Sociedad Limitada",
+   "base_name": "Bodegas Torres",
+   "legal_form": {
+    "text": "Sociedad Limitada",
+    "position": "suffix",
+    "forms": [
+     {
+      "category": "limited_liability",
+      "country": "ES",
+      "abbreviation": "SL",
+      "name": "Sociedad de Responsabilidad Limitada"
+     }
+    ]
+   },
+   "problems": []
+  },
+  {
+   "note": "ES no legal form",
+   "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2010-10544",
+   "params": {
+    "country": "ES"
+   },
+   "value": "Panadería Lola",
+   "base_name": "Panadería Lola",
+   "problems": [
+    "no_legal_form"
+   ]
+  },
+  {
+   "note": "DE AG",
+   "source": "https://github.com/RealAoss/tradename/blob/63daf51ac683c7336af41c89640ca2f3ee523e37/src/tradename/legal.py",
+   "params": {
+    "country": "DE"
+   },
+   "value": "Siemens AG",
+   "base_name": "Siemens",
+   "legal_form": {
+    "text": "AG",
+    "position": "suffix",
+    "forms": [
+     {
+      "category": "joint_stock",
+      "country": "DE",
+      "abbreviation": "AG"
+     }
+    ]
+   },
+   "problems": []
+  },
+  {
+   "note": "JP form after the name",
+   "source": "https://laws.e-gov.go.jp/law/417AC0000000086",
+   "params": {
+    "country": "JP"
+   },
+   "value": "トヨタ自動車株式会社",
+   "base_name": "トヨタ自動車",
+   "legal_form": {
+    "text": "株式会社",
+    "position": "suffix",
+    "forms": [
+     {
+      "category": "joint_stock",
+      "country": "JP",
+      "abbreviation": "株式会社",
+      "name": "株式会社"
+     }
+    ]
+   },
+   "problems": []
+  },
+  {
+   "note": "JP form before the name",
+   "source": "https://laws.e-gov.go.jp/law/417AC0000000086",
+   "params": {
+    "country": "JP"
+   },
+   "value": "株式会社三菱UFJ銀行",
+   "base_name": "三菱UFJ銀行",
+   "legal_form": {
+    "text": "株式会社",
+    "position": "prefix",
+    "forms": [
+     {
+      "category": "joint_stock",
+      "country": "JP",
+      "abbreviation": "株式会社",
+      "name": "株式会社"
+     }
+    ]
+   },
+   "problems": []
+  },
+  {
+   "note": "KR form before the name",
+   "source": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%83%81%EB%B2%95",
+   "params": {
+    "country": "KR"
+   },
+   "value": "주식회사 카카오",
+   "base_name": "카카오",
+   "legal_form": {
+    "text": "주식회사",
+    "position": "prefix",
+    "forms": [
+     {
+      "category": "joint_stock",
+      "country": "KR",
+      "abbreviation": "주식회사",
+      "name": "주식회사"
+     }
+    ]
+   },
+   "problems": []
+  },
+  {
+   "note": "BR S.A. (Lei 6.404/1976 article 3)",
+   "source": "https://www.planalto.gov.br/ccivil_03/leis/l6404consol.htm",
+   "params": {
+    "country": "BR"
+   },
+   "value": "Petróleo Brasileiro S.A.",
+   "base_name": "Petróleo Brasileiro",
+   "legal_form": {
+    "text": "S.A.",
+    "position": "suffix",
+    "forms": [
+     {
+      "category": "joint_stock",
+      "country": "BR",
+      "abbreviation": "S.A.",
+      "name": "Sociedade Anônima"
+     }
+    ]
+   },
+   "problems": []
+  },
+  {
+   "note": "MX S.A.B. de C.V. from tradename's table",
+   "source": "https://github.com/RealAoss/tradename/blob/63daf51ac683c7336af41c89640ca2f3ee523e37/src/tradename/legal.py",
+   "params": {
+    "country": "MX"
+   },
+   "value": "Cemex, S.A.B. de C.V.",
+   "base_name": "Cemex",
+   "legal_form": {
+    "text": "S.A.B. de C.V.",
+    "position": "suffix",
+    "forms": [
+     {
+      "category": "joint_stock",
+      "country": "MX",
+      "abbreviation": "S.A. de C.V."
+     }
+    ]
+   },
+   "problems": []
+  },
+  {
+   "note": "CL sociedad por acciones (Código de Comercio article 425)",
+   "source": "https://www.bcn.cl/leychile/navegar?idNorma=1974",
+   "params": {
+    "country": "CL"
+   },
+   "value": "Falabella SpA",
+   "base_name": "Falabella",
+   "legal_form": {
+    "text": "SpA",
+    "position": "suffix",
+    "forms": [
+     {
+      "category": "joint_stock",
+      "country": "CL",
+      "abbreviation": "SpA",
+      "name": "Sociedad por Acciones"
+     }
+    ]
+   },
+   "problems": []
+  },
+  {
+   "note": "CO S.A.S. (Ley 1258 de 2008 article 5)",
+   "source": "https://cancilleria.gov.co/sites/default/files/Normograma/docs/ley_1258_2008.htm",
+   "params": {
+    "country": "CO"
+   },
+   "value": "Rappi S.A.S.",
+   "base_name": "Rappi",
+   "legal_form": {
+    "text": "S.A.S.",
+    "position": "suffix",
+    "forms": [
+     {
+      "category": "joint_stock",
+      "country": "CO",
+      "abbreviation": "S.A.S.",
+      "name": "Sociedad por Acciones Simplificada"
+     }
+    ]
+   },
+   "problems": []
+  },
+  {
+   "note": "PT Lda. (Código das Sociedades Comerciais article 200)",
+   "source": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/1986-34443975",
+   "params": {
+    "country": "PT"
+   },
+   "value": "Siemens Lda.",
+   "base_name": "Siemens",
+   "legal_form": {
+    "text": "Lda.",
+    "position": "suffix",
+    "forms": [
+     {
+      "category": "limited_liability",
+      "country": "PT",
+      "abbreviation": "Lda.",
+      "name": "Sociedade por Quotas"
+     }
+    ]
+   },
+   "problems": []
+  },
+  {
+   "note": "CN region, trade name, industry, legal form",
+   "source": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/zcfg/content/post_10828557.html",
+   "params": {
+    "country": "CN",
+    "date": "2026-12-01"
+   },
+   "value": "北京字节跳动科技有限公司",
+   "base_name": "北京字节跳动科技",
+   "legal_form": {
+    "text": "有限公司",
+    "position": "suffix",
+    "forms": [
+     {
+      "category": "limited_liability",
+      "country": "CN",
+      "abbreviation": "有限公司",
+      "name": "有限责任公司"
+     }
+    ]
+   },
+   "region": {
+    "text": "北京",
+    "divisions": [
+     {
+      "code": "110000",
+      "name": "北京市",
+      "level": "province"
+     }
+    ]
+   },
+   "trade_name": "字节跳动",
+   "industry": "科技",
+   "problems": []
+  },
+  {
+   "note": "CN prefecture region with its province",
+   "source": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/zcfg/content/post_10828557.html",
+   "params": {
+    "country": "CN",
+    "date": "2026-12-01"
+   },
+   "value": "深圳市腾讯计算机系统有限公司",
+   "base_name": "深圳市腾讯计算机系统",
+   "legal_form": {
+    "text": "有限公司",
+    "position": "suffix",
+    "forms": [
+     {
+      "category": "limited_liability",
+      "country": "CN",
+      "abbreviation": "有限公司",
+      "name": "有限责任公司"
+     }
+    ]
+   },
+   "region": {
+    "text": "深圳市",
+    "divisions": [
+     {
+      "code": "440000",
+      "name": "广东省",
+      "level": "province"
+     },
+     {
+      "code": "440300",
+      "name": "深圳市",
+      "level": "prefecture"
+     }
+    ]
+   },
+   "trade_name": "腾讯",
+   "industry": "计算机系统",
+   "problems": []
+  },
+  {
+   "note": "CN without a region",
+   "source": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/zcfg/content/post_10828557.html",
+   "params": {
+    "country": "CN",
+    "date": "2026-12-01"
+   },
+   "value": "华为技术有限公司",
+   "base_name": "华为技术",
+   "legal_form": {
+    "text": "有限公司",
+    "position": "suffix",
+    "forms": [
+     {
+      "category": "limited_liability",
+      "country": "CN",
+      "abbreviation": "有限公司",
+      "name": "有限责任公司"
+     }
+    ]
+   },
+   "trade_name": "华为",
+   "industry": "技术",
+   "problems": []
+  },
+  {
+   "note": "CN 有限责任公司",
+   "source": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/zcfg/content/post_10828557.html",
+   "params": {
+    "country": "CN",
+    "date": "2026-12-01"
+   },
+   "value": "小米科技有限责任公司",
+   "base_name": "小米科技",
+   "legal_form": {
+    "text": "有限责任公司",
+    "position": "suffix",
+    "forms": [
+     {
+      "category": "limited_liability",
+      "country": "CN",
+      "abbreviation": "有限公司",
+      "name": "有限责任公司"
+     }
+    ]
+   },
+   "trade_name": "小米",
+   "industry": "科技",
+   "problems": []
+  },
+  {
+   "note": "CN region in brackets after the trade name",
+   "source": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/zcfg/content/post_10828557.html",
+   "params": {
+    "country": "CN",
+    "date": "2026-12-01"
+   },
+   "value": "字节跳动（北京）科技有限公司",
+   "base_name": "字节跳动(北京)科技",
+   "legal_form": {
+    "text": "有限公司",
+    "position": "suffix",
+    "forms": [
+     {
+      "category": "limited_liability",
+      "country": "CN",
+      "abbreviation": "有限公司",
+      "name": "有限责任公司"
+     }
+    ]
+   },
+   "region": {
+    "text": "北京",
+    "divisions": [
+     {
+      "code": "110000",
+      "name": "北京市",
+      "level": "province"
+     }
+    ]
+   },
+   "trade_name": "字节跳动",
+   "industry": "科技",
+   "problems": []
+  },
+  {
+   "note": "CN branch after the legal form",
+   "source": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/zcfg/content/post_10828557.html",
+   "params": {
+    "country": "CN",
+    "date": "2026-12-01"
+   },
+   "value": "中国工商银行股份有限公司北京市分行",
+   "base_name": "中国工商银行",
+   "legal_form": {
+    "text": "股份有限公司",
+    "position": "suffix",
+    "forms": [
+     {
+      "category": "joint_stock",
+      "country": "CN",
+      "abbreviation": "股份公司",
+      "name": "股份有限公司"
+     }
+    ]
+   },
+   "branch": "北京市分行",
+   "trade_name": "中国工商",
+   "industry": "银行",
+   "problems": []
+  },
+  {
+   "note": "CN group before the legal form; a county short form starts the trade name",
+   "source": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/zcfg/content/post_10828557.html",
+   "params": {
+    "country": "CN",
+    "date": "2026-12-01"
+   },
+   "value": "广州白云山医药集团股份有限公司",
+   "base_name": "广州白云山医药集团",
+   "legal_form": {
+    "text": "股份有限公司",
+    "position": "suffix",
+    "forms": [
+     {
+      "category": "joint_stock",
+      "country": "CN",
+      "abbreviation": "股份公司",
+      "name": "股份有限公司"
+     }
+    ]
+   },
+   "region": {
+    "text": "广州",
+    "divisions": [
+     {
+      "code": "440000",
+      "name": "广东省",
+      "level": "province"
+     },
+     {
+      "code": "440100",
+      "name": "广州市",
+      "level": "prefecture"
+     }
+    ]
+   },
+   "trade_name": "白云山",
+   "industry": "医药",
+   "group": "集团",
+   "problems": []
+  }
+ ]
+}
